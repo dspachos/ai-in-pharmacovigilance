@@ -1,73 +1,92 @@
-# AI Agents in Healthcare
+# AI in Pharmacovigilance
 
-A comprehensive reference repository covering Artificial Intelligence agents, Large Language Models, and their applications in medicine and healthcare.
+> Transforming Drug Safety Monitoring through Artificial Intelligence
 
-## Structure
+Pharmacovigilance (PV) is the science and activities related to detecting, assessing, understanding, and preventing adverse effects or any other drug-related problems. With exponential growth in safety data from electronic health records, social media, and global databases like FDA's FAERS and WHO's VigiBase, artificial intelligence has become essential for modern drug safety monitoring.
 
-### 📚 Core Concepts
+## 📖 Main Guide
 
-#### [What is an LLM?](./what-is-an-llm/what-is-an-llm.md)
+### [Artificial Intelligence in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)
+
+A comprehensive overview of AI applications in drug safety monitoring, covering:
+
+- **Automated Case Processing**: NLP extracts adverse events from unstructured sources, reducing processing time by 39%
+- **Signal Detection**: Machine learning identifies safety signals 7-22 months earlier than traditional methods
+- **Regulatory Framework**: EMA, FDA, ICH, and CIOMS guidelines for AI in pharmacovigilance
+- **Real-world Applications**: COVID-19 vaccine surveillance, duplicate detection systems
+- **Future Trends**: From reactive to proactive pharmacovigilance with predictive analytics
+
+**Resources**:
+- 📖 [Full Guide](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)
+- 📊 [Themed Presentation](./ai-in-pharmacovigilance/AI_in_Pharmacovigilance_Themed.pptx)
+- 📄 [Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)
+
+---
+
+## 📚 Foundational Knowledge
+
+To fully understand AI applications in pharmacovigilance, review these core concepts:
+
+### 1. [What is an LLM?](./what-is-an-llm/what-is-an-llm.md)
 - Learn about Large Language Models, their architecture, and how they process language
 - Topics covered: Transformer architecture, tokenization, embeddings, and text generation
 - **Visual Guide**: [what-is-an-llm.png](./what-is-an-llm/what-is-an-llm.png)
 
-#### [What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)
+### 2. [What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)
 - Understanding AI agents: autonomous, goal-oriented, interactive, and adaptive systems
 - The perception-reason-action-learning cycle
 - **Visual Guide**: [what-is-an-agent.png](./what-is-an-agent/what-is-an-agent.png)
 
-### 🏥 Healthcare Applications
-
-#### [AI Agents in Medicine](./ai-agents-in-medicine/ai-agents-in-medicine.md)
+### 3. [AI Agents in Medicine](./ai-agents-in-medicine/ai-agents-in-medicine.md)
 - Key applications in healthcare:
   - **Diagnostic Support**: Analyzing medical images and patient data
   - **Drug Discovery & Development**: Accelerating pharmaceutical research
   - **Patient Monitoring & Prediction**: Real-time health data analysis
   - **Virtual Health Assistants**: 24/7 patient support systems
-- Complete workflow implementation from data collection to clinical decision support
 - **Visual Guide**: [ai-agents-in-medicine.png](./ai-agents-in-medicine/ai-agents-in-medicine.png)
-
-### 📄 Research & Resources
-
-#### [AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)
-- Comprehensive overview of AI applications in drug safety monitoring
-- Key topics:
-  - **Automated Case Processing**: NLP for extracting adverse events from unstructured sources
-  - **Signal Detection**: ML algorithms identifying safety signals 7-22 months earlier than traditional methods
-  - **Regulatory Framework**: EMA, FDA, ICH, and CIOMS guidelines for AI in pharmacovigilance
-  - **Real-world Applications**: COVID-19 vaccine surveillance, duplicate detection systems
-  - **Future Trends**: From reactive to proactive pharmacovigilance with predictive analytics
-- **Presentation**: [AI in Pharmacovigilance Themed Presentation](./ai-in-pharmacovigilance/AI_in_Pharmacovigilance_Themed.pptx)
-
-#### Academic Papers
-- **Pharmacovigilance Research**: [Artificial Intelligence in Pharmacovigilance](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)
-  - Advances in Adverse Event Detection
-  - Signal Management techniques
-  - Regulatory Reporting automation
-
-## How to Use This Repository
-
-1. **Start with the Basics**: Begin with the foundational concepts in [What is an LLM?](./what-is-an-llm/what-is-an-llm.md) and [What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)
-
-2. **Explore Applications**: Dive into healthcare-specific use cases in [AI Agents in Medicine](./ai-agents-in-medicine/ai-agents-in-medicine.md)
-
-3. **Deepen Understanding**: Review the academic papers and presentations for advanced insights
-
-4. **Visual Learning**: Each main section includes companion infographics that visually explain complex concepts
-
-## Quick Navigation
-
-| Topic | Description | Format |
-|-------|-------------|--------|
-| **LLM Fundamentals** | Understanding Large Language Models | 📖 Guide + 🖼️ Infographic |
-| **AI Agent Concepts** | How agents perceive, reason, and act | 📖 Guide + 🖼️ Infographic |
-| **Healthcare Applications** | AI in medical practice and drug discovery | 📖 Guide + 🖼️ Infographic |
-| **AI in Pharmacovigilance** | AI applications in drug safety monitoring | 📖 Guide + 📄 Paper + 📊 Presentation |
-
-## Contributing
-
-This repository serves as a reference resource for AI applications in healthcare. The content is organized to provide both theoretical understanding and practical insights into how AI agents and LLMs are transforming medical practice and research.
 
 ---
 
-*This repository is maintained as a comprehensive reference for AI in healthcare applications.*
+## 🎯 Study Path
+
+### For Beginners
+1. Start with **[What is an LLM?](./what-is-an-llm/what-is-an-llm.md)** - Understand the fundamentals of Large Language Models
+2. Review **[What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)** - Learn about autonomous AI systems
+3. Read **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)** - Main content
+
+### For Healthcare Professionals
+1. **[AI Agents in Medicine](./ai-agents-in-medicine/ai-agents-in-medicine.md)** - Broader healthcare context
+2. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)** - Specific applications to drug safety
+3. **[Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)** - Detailed research findings
+
+### For Technical Implementers
+1. **[What is an LLM?](./what-is-an-llm/what-is-an-llm.md)** - Technical foundations
+2. **[What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)** - Agent architectures
+3. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)** - Implementation considerations
+4. **[Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)** - Performance metrics and case studies
+
+---
+
+## 🔑 Key Impacts
+
+- **$30.1 billion** global burden of ADR management can be reduced
+- **7-22 months** earlier safety signal detection
+- **39%** reduction in case processing time
+- **Near-perfect** duplicate detection accuracy across 30+ million reports
+- **60-100%** accuracy in automated report structuring with human oversight
+
+---
+
+## Quick Reference
+
+| Component | Purpose | Key Takeaway |
+|-----------|---------|--------------|
+| **LLMs** | Process and extract information from unstructured text | Enable automated adverse event detection |
+| **AI Agents** | Autonomous decision-making and action | Create proactive safety monitoring systems |
+| **NLP** | Extract entities from medical text | Reduce manual processing by 39% |
+| **Machine Learning** | Pattern recognition in large datasets | Detect safety signals months earlier |
+| **Predictive Analytics** | Forecast emerging risks | Shift from reactive to preventive PV |
+
+---
+
+*This repository serves as a comprehensive reference for understanding and implementing AI in pharmacovigilance, from foundational concepts to practical applications.*
