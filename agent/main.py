@@ -63,14 +63,22 @@ def create_dspy_agent():
 
     # Define DSPy signature for demographic prediction
     class DemographicPrediction(dspy.Signature):
-        """Predict the age and gender of person(s) mentioned in the content.
+        """Predict the age group and gender of person(s) mentioned in the content.
 
         The content may contain information about one or multiple people. For each
-        person identified, provide their estimated age and gender based on contextual
+        person identified, provide their estimated age group and gender based on contextual
         clues, language patterns, and explicit mentions in the text.
+
+        Age groups:
+        - child (0-12)
+        - teenager (13-17)
+        - young_adult (18-25)
+        - adult (26-45)
+        - middle_aged (46-65)
+        - senior (65+)
         """
         content = dspy.InputField(desc="Text content to analyze for demographic information")
-        predictions = dspy.OutputField(desc="JSON object with demographic predictions. Use format: {'persons': [{'age': number, 'gender': 'male/female/unknown', 'confidence': high/medium/low, 'evidence': 'supporting text'}]}")
+        predictions = dspy.OutputField(desc="JSON object with demographic predictions. Use format: {'persons': [{'age_group': 'child/teenager/young_adult/adult/middle_aged/senior', 'gender': 'male/female/unknown', 'confidence': 'high/medium/low', 'evidence': 'supporting text'}]}")
 
     # Define DSPy module for demographic prediction
     class DemographicPredictor(dspy.Module):
@@ -121,13 +129,26 @@ async def process_with_dspy_agent(agent, content, url):
             # If JSON parsing fails, try to extract the information
             predictions = {"raw_response": result.predictions}
 
+        # Define age group ranges for display
+        age_group_ranges = {
+            'child': ' (0-12)',
+            'teenager': ' (13-17)',
+            'young_adult': ' (18-25)',
+            'adult': ' (26-45)',
+            'middle_aged': ' (46-65)',
+            'senior': ' (65+)'
+        }
+
         # Display the demographic predictions
         print(f"\n{'-' * 20} Predicted Demographics {'-' * 20}")
 
         if isinstance(predictions, dict) and 'persons' in predictions:
             for i, person in enumerate(predictions['persons'], 1):
+                age_group = person.get('age_group', person.get('age', 'unknown'))
+                age_display = age_group + age_group_ranges.get(age_group, '') if age_group != 'unknown' else 'unknown'
+
                 print(f"Person {i}:")
-                print(f"  Age: {person.get('age', 'unknown')}")
+                print(f"  Age Group: {age_display}")
                 print(f"  Gender: {person.get('gender', 'unknown')}")
                 print(f"  Confidence: {person.get('confidence', 'unknown')}")
                 print(f"  Evidence: {person.get('evidence', 'not provided')}")
@@ -345,44 +366,13 @@ Examples:
     results = asyncio.run(process_urls(urls, args.delay, args.timeout, dspy_agent))
     end_time = time.time()
 
-    # Print summary
-    print(f"\n{'=' * 60}")
-    print("PROCESSING SUMMARY")
-    print(f"{'=' * 60}")
-
-    successful = sum(1 for r in results if r["success"])
-    failed = len(results) - successful
-    with_demographics = sum(1 for r in results if r.get("demographics") is not None)
-    duration = end_time - start_time
-
-    print(f"Total URLs processed: {len(results)}")
-    print(f"Successful: {successful}")
-    print(f"Failed: {failed}")
-    print(f"With demographic analysis: {with_demographics}")
-    print(f"Total time: {duration:.2f} seconds")
-    print(f"Average time per URL: {duration/len(results):.2f} seconds")
-
+    # Show failed URLs if any
+    failed = sum(1 for r in results if not r["success"])
     if failed > 0:
-        print(f"\nFailed URLs:")
+        print(f"\nFailed URLs ({failed}):")
         for result in results:
             if not result["success"]:
                 print(f"  - {result['url']}: {result.get('error', 'Unknown error')}")
-
-    # Show demographic summary if available
-    if with_demographics > 0:
-        print(f"\n{'=' * 60}")
-        print("DEMOGRAPHIC ANALYSIS SUMMARY")
-        print(f"{'=' * 60}")
-
-        total_persons = 0
-        for result in results:
-            if result.get("demographics") and isinstance(result["demographics"], dict) and "persons" in result["demographics"]:
-                persons = result["demographics"]["persons"]
-                if isinstance(persons, list):
-                    total_persons += len(persons)
-                    print(f"\n{result['url']}: {len(persons)} person(s) identified")
-
-        print(f"\nTotal persons identified across all URLs: {total_persons}")
 
 
 if __name__ == "__main__":
