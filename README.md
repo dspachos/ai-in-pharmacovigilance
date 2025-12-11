@@ -2,7 +2,7 @@
 
 A comprehensive reference repository covering Artificial Intelligence agents, Large Language Models, and their applications in medicine and healthcare.
 
-## Repository Structure
+## Structure
 
 ### 📚 Core Concepts
 
@@ -37,20 +37,13 @@ A comprehensive reference repository covering Artificial Intelligence agents, La
   - **Regulatory Framework**: EMA, FDA, ICH, and CIOMS guidelines for AI in pharmacovigilance
   - **Real-world Applications**: COVID-19 vaccine surveillance, duplicate detection systems
   - **Future Trends**: From reactive to proactive pharmacovigilance with predictive analytics
+- **Presentation**: [AI in Pharmacovigilance Themed Presentation](./ai-in-pharmacovigilance/AI_in_Pharmacovigilance_Themed.pptx)
 
 #### Academic Papers
 - **Pharmacovigilance Research**: [Artificial Intelligence in Pharmacovigilance](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)
   - Advances in Adverse Event Detection
   - Signal Management techniques
   - Regulatory Reporting automation
-
-#### Presentations
-- **AI in Pharmacovigilance**:
-  - [Themed Presentation](./pptx/AI_in_Pharmacovigilance_Themed.pptx)
-  - [Initial Presentation](./pptx/AI_in_Pharmacovigilance-init.pptx)
-- **Generation Scripts**:
-  - [PPTX Generator](./pptx/generate_pptx.py)
-  - [General Generator](./pptx/generate.py)
 
 ## How to Use This Repository
 
@@ -69,7 +62,7 @@ A comprehensive reference repository covering Artificial Intelligence agents, La
 | **LLM Fundamentals** | Understanding Large Language Models | 📖 Guide + 🖼️ Infographic |
 | **AI Agent Concepts** | How agents perceive, reason, and act | 📖 Guide + 🖼️ Infographic |
 | **Healthcare Applications** | AI in medical practice and drug discovery | 📖 Guide + 🖼️ Infographic |
-| **AI in Pharmacovigilance** | AI applications in drug safety monitoring | 📖 Guide + 📄 Paper + 📊 Presentations |
+| **AI in Pharmacovigilance** | AI applications in drug safety monitoring | 📖 Guide + 📄 Paper + 📊 Presentation |
 
 ## Contributing
 
