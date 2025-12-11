@@ -1,4 +1,4 @@
-```bash
+```sh
 Processing URL 1/1
   Fetching from web: https://community.patient.info/t/amitriptyline-withdrawal-symptoms/724302
   🌐 Content from web

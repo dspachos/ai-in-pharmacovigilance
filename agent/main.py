@@ -20,6 +20,7 @@ def configure_dspy_lm():
     """Configure DSPy language model with environment variables.
 
     Requires:
+        - LLM_BASE_MODEL: The model identifier (e.g., openai/gpt-4, claude-3-sonnet)
         - LLM_BASE_URL: The base URL for the LiteLLM endpoint
         - LLM_API_KEY: API key for the endpoint
 
@@ -27,14 +28,15 @@ def configure_dspy_lm():
         dspy.LM: Configured language model
     """
     # Configure language model with custom LiteLLM endpoint
+    model = os.getenv("LLM_BASE_MODEL")
     base_url = os.getenv("LLM_BASE_URL")
     api_key = os.getenv("LLM_API_KEY")
 
-    if base_url and api_key:
+    if model and base_url and api_key:
         # Configure DSPy with custom OpenAI-compatible endpoint
         # Using the new DSPy API format with kwargs
         lm = dspy.LM(
-            "openai/claude-3-5-sonnet",
+            model,
             api_base=base_url,
             api_key=api_key,
             temperature=0.0,
@@ -44,7 +46,7 @@ def configure_dspy_lm():
         return lm
     else:
         raise ValueError(
-            "Please set LLM_BASE_URL and LLM_API_KEY environment variables"
+            "Please set LLM_BASE_MODEL, LLM_BASE_URL and LLM_API_KEY environment variables"
         )
 
 
