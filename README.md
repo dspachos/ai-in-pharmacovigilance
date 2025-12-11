@@ -47,6 +47,24 @@ To fully understand AI applications in pharmacovigilance, review these core conc
 
 ---
 
+## 🤖 Practical Implementation
+
+### [AI Agent for Healthcare Content Analysis](./agent/)
+
+A practical implementation demonstrating AI applications in pharmacovigilance. This agent analyzes healthcare content from web sources to extract demographic information, medications, and adverse events using advanced AI techniques.
+
+**Applications**:
+- Pharmacovigilance monitoring of patient discussions
+- Content analysis for drug safety surveillance
+- Automated extraction from healthcare forums
+- Real-time adverse event detection from web sources
+
+**Resources**:
+- 📖 [Full Documentation](./agent/README.md)
+- 🐍 [Source Code](./agent/)
+
+---
+
 ## 🎯 Study Path
 
 ### For Beginners
@@ -63,7 +81,8 @@ To fully understand AI applications in pharmacovigilance, review these core conc
 1. **[What is an LLM?](./what-is-an-llm/what-is-an-llm.md)** - Technical foundations
 2. **[What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)** - Agent architectures
 3. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)** - Implementation considerations
-4. **[Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)** - Performance metrics and case studies
+4. **[AI Agent for Healthcare Content Analysis](./agent/)** - Practical implementation
+5. **[Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)** - Performance metrics and case studies
 
 ---
 
