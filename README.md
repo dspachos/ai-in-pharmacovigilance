@@ -29,6 +29,15 @@ A comprehensive reference repository covering Artificial Intelligence agents, La
 
 ### 📄 Research & Resources
 
+#### [AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)
+- Comprehensive overview of AI applications in drug safety monitoring
+- Key topics:
+  - **Automated Case Processing**: NLP for extracting adverse events from unstructured sources
+  - **Signal Detection**: ML algorithms identifying safety signals 7-22 months earlier than traditional methods
+  - **Regulatory Framework**: EMA, FDA, ICH, and CIOMS guidelines for AI in pharmacovigilance
+  - **Real-world Applications**: COVID-19 vaccine surveillance, duplicate detection systems
+  - **Future Trends**: From reactive to proactive pharmacovigilance with predictive analytics
+
 #### Academic Papers
 - **Pharmacovigilance Research**: [Artificial Intelligence in Pharmacovigilance](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)
   - Advances in Adverse Event Detection
@@ -60,7 +69,7 @@ A comprehensive reference repository covering Artificial Intelligence agents, La
 | **LLM Fundamentals** | Understanding Large Language Models | 📖 Guide + 🖼️ Infographic |
 | **AI Agent Concepts** | How agents perceive, reason, and act | 📖 Guide + 🖼️ Infographic |
 | **Healthcare Applications** | AI in medical practice and drug discovery | 📖 Guide + 🖼️ Infographic |
-| **Pharmacovigilance** | AI in drug safety monitoring | 📄 Paper + 📊 Presentations |
+| **AI in Pharmacovigilance** | AI applications in drug safety monitoring | 📖 Guide + 📄 Paper + 📊 Presentations |
 
 ## Contributing
 
