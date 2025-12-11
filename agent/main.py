@@ -8,11 +8,10 @@ import asyncio
 import aiohttp
 import sys
 import os
-from readability import parse
-from urllib.parse import urlparse
 import time
-import re
+import json
 import dspy
+from fetcher import WebContentFetcher
 
 
 def configure_dspy_lm():
@@ -190,68 +189,48 @@ def read_urls_from_file(file_path):
         sys.exit(1)
 
 
-async def fetch_webpage_content(session, url, timeout=10, dspy_agent=None):
-    """Fetch content from a webpage and extract readable text using python-readability."""
+async def fetch_webpage_content(fetcher, session, url, timeout=10, dspy_agent=None):
+    """Fetch content from a webpage using the fetcher with caching."""
     try:
-        # Add headers to mimic a browser
-        headers = {
-            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/91.0.4472.124 Safari/537.36"
-        }
+        # Get content using fetcher (with caching)
+        content_data = await fetcher.get_content(session, url, timeout)
 
-        # Fetch the webpage
-        async with session.get(url, headers=headers, timeout=aiohttp.ClientTimeout(total=timeout)) as response:
-            response.raise_for_status()
-            html_content = await response.text()
-
-            # Extract readable content
-            readable_article = parse(html_content, base_uri=url)
-
-            # Get the best available content
-            content = None
-            if readable_article.text_content:
-                content = readable_article.text_content
-            elif readable_article.content:
-                # Strip HTML from content if text_content is not available
-                content = re.sub(r'<[^<]+?>', '', readable_article.content)
-                content = re.sub(r'\s+', ' ', content).strip()
-            else:
-                # Fallback: extract text using regex
-                content = re.sub(r'<script[^>]*>.*?</script>', '', html_content, flags=re.DOTALL)
-                content = re.sub(r'<style[^>]*>.*?</style>', '', content, flags=re.DOTALL)
-                content = re.sub(r'<[^<]+?>', '', content)
-                content = re.sub(r'\s+', ' ', content).strip()
-                if len(content) < 100:
-                    content = "No readable content found"
-
-            # Clean up the content
-            if content and content != "No readable content found":
-                content = re.sub(r'\n\s*\n', '\n\n', content)
-                content = content.strip()
-
-            # Process content with DSPy agent if available
-            demographics = None
-            if dspy_agent and content and content != "No readable content found":
-                demographics_result = await process_with_dspy_agent(dspy_agent, content, url)
-                demographics = demographics_result.get("demographics")
-
+        if content_data.get("status") == "error":
+            print(f"Error fetching {url}: {content_data.get('error', 'Unknown error')}")
             return {
                 "url": url,
-                "title": readable_article.title,
-                "content": content,
-                "demographics": demographics,
-                "success": True,
+                "title": None,
+                "content": None,
+                "demographics": None,
+                "success": False,
+                "error": content_data.get("error", "Unknown error"),
+                "source": content_data.get("source", "unknown")
             }
 
-    except aiohttp.ClientError as e:
-        print(f"Error fetching {url}: {e}")
+        # Display source information
+        source = content_data.get("source", "unknown")
+        source_icon = "🗂️" if source == "cache" else "🌐"
+        print(f"  {source_icon} Content from {source}")
+
+        # Extract content
+        title = content_data.get("title")
+        content = content_data.get("content")
+
+        # Process content with DSPy agent if available
+        demographics = None
+        if dspy_agent and content and content != "No readable content found":
+            demographics_result = await process_with_dspy_agent(dspy_agent, content, url)
+            demographics = demographics_result.get("demographics")
+
         return {
             "url": url,
-            "title": None,
-            "content": None,
-            "demographics": None,
-            "success": False,
-            "error": str(e),
+            "title": title,
+            "content": content,
+            "demographics": demographics,
+            "success": True,
+            "source": source
         }
+
     except Exception as e:
         print(f"Error processing {url}: {e}")
         return {
@@ -261,34 +240,34 @@ async def fetch_webpage_content(session, url, timeout=10, dspy_agent=None):
             "demographics": None,
             "success": False,
             "error": str(e),
+            "source": "error"
         }
 
 
-def validate_url(url):
-    """Basic URL validation."""
-    try:
-        result = urlparse(url)
-        return all([result.scheme, result.netloc])
-    except:
-        return False
-
-
 async def process_urls(urls, delay, timeout, dspy_agent=None):
-    """Process all URLs concurrently with rate limiting."""
+    """Process all URLs concurrently with rate limiting and caching."""
+    # Initialize fetcher with caching
+    fetcher = WebContentFetcher(cache_dir=".cache", cache_ttl_hours=24)
+
+    # Show cache info at start
+    cache_info = fetcher.get_cache_info()
+    if cache_info['valid_files'] > 0:
+        print(f"Cache: {cache_info['valid_files']} valid files ({cache_info['total_size_mb']} MB)")
+
     connector = aiohttp.TCPConnector(limit=5, limit_per_host=1)
     timeout_config = aiohttp.ClientTimeout(total=timeout)
 
     async with aiohttp.ClientSession(connector=connector, timeout=timeout_config) as session:
         tasks = []
         for i, url in enumerate(urls):
-            if not validate_url(url):
+            if not fetcher.validate_url(url):
                 print(f"Skipping invalid URL: {url}")
                 continue
 
             print(f"\nProcessing URL {i+1}/{len(urls)}")
 
             # Create task for each URL
-            task = fetch_webpage_content(session, url, timeout, dspy_agent)
+            task = fetch_webpage_content(fetcher, session, url, timeout, dspy_agent)
             tasks.append(task)
 
             # Add delay between creating tasks (but not between executing them)
@@ -309,6 +288,7 @@ async def process_urls(urls, delay, timeout, dspy_agent=None):
                     "demographics": None,
                     "success": False,
                     "error": str(result),
+                    "source": "exception"
                 })
             else:
                 processed_results.append(result)
@@ -346,6 +326,11 @@ Examples:
         action="store_true",
         help="Only show summary information, not full content",
     )
+    parser.add_argument(
+        "--clear-cache",
+        action="store_true",
+        help="Clear the content cache before processing",
+    )
 
     args = parser.parse_args()
 
@@ -357,6 +342,15 @@ Examples:
         sys.exit(1)
 
     print(f"Found {len(urls)} URL(s) to process.")
+
+    # Clear cache if requested
+    if args.clear_cache:
+        print("\n{'=' * 60}")
+        print("CLEARING CACHE")
+        print(f"{'=' * 60}")
+        fetcher = WebContentFetcher()
+        fetcher.clear_cache()
+        print(f"{'=' * 60}")
 
     # Create DSPy agent for demographic prediction
     dspy_agent = create_dspy_agent()
@@ -373,6 +367,11 @@ Examples:
         for result in results:
             if not result["success"]:
                 print(f"  - {result['url']}: {result.get('error', 'Unknown error')}")
+
+    # Show cache status
+    fetcher = WebContentFetcher()
+    cache_info = fetcher.get_cache_info()
+    print(f"\nCache: {cache_info['valid_files']} files ({cache_info['total_size_mb']} MB)")
 
 
 if __name__ == "__main__":
