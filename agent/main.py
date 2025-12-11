@@ -60,13 +60,14 @@ def create_dspy_agent():
         print("Continuing without demographic analysis...")
         return None
 
-    # Define DSPy signature for demographic and medication prediction
-    class DemographicAndMedicationPrediction(dspy.Signature):
-        """Predict demographics and extract medication information for person(s) mentioned in the content.
+    # Define DSPy signature for demographic, medication, and adverse events prediction
+    class DemographicMedicationAndAdverseEventsPrediction(dspy.Signature):
+        """Predict demographics, extract medication information, and identify adverse events for person(s) mentioned in the content.
 
         The content may contain information about one or multiple people. For each
-        person identified, provide their estimated age group, gender, and any medications
-        mentioned (brand name or active ingredient) along with dosage information.
+        person identified, provide their estimated age group, gender, medications
+        mentioned (brand name or active ingredient) with dosage, and any adverse events
+        or side effects they're experiencing.
 
         Age groups:
         - child (0-12)
@@ -76,19 +77,18 @@ def create_dspy_agent():
         - middle_aged (46-65)
         - senior (65+)
 
-        Look for medication mentions including:
-        - Brand names (e.g., Tylenol, Advil, Prozac, Zoloft)
-        - Active ingredients (e.g., acetaminophen, ibuprofen, fluoxetine, sertraline)
-        - Dosage information (e.g., 50mg, 100mg, 2 tablets, 5ml)
+        Look for:
+        - Medications: Brand names (e.g., Tylenol, Advil, Prozac, Zoloft), active ingredients (e.g., acetaminophen, ibuprofen, fluoxetine, sertraline), dosage information
+        - Adverse events: Side effects, adverse reactions, symptoms caused by medications, negative experiences with drugs
         """
-        content = dspy.InputField(desc="Text content to analyze for demographic and medication information")
-        predictions = dspy.OutputField(desc="JSON object with predictions. Use format: {'persons': [{'age_group': 'child/teenager/young_adult/adult/middle_aged/senior', 'gender': 'male/female/unknown', 'medications': [{'name': 'drug_name', 'dosage': 'dosage_info_or_null'}], 'confidence': 'high/medium/low', 'evidence': 'supporting text'}]}")
+        content = dspy.InputField(desc="Text content to analyze for demographic, medication, and adverse event information")
+        predictions = dspy.OutputField(desc="JSON object with predictions. Use format: {'persons': [{'age_group': 'child/teenager/young_adult/adult/middle_aged/senior', 'gender': 'male/female/unknown', 'medications': [{'name': 'drug_name', 'dosage': 'dosage_info_or_null'}], 'adverse_events': [{'event': 'description_of_adverse_event', 'related_medication': 'medication_name_or_null'}], 'confidence': 'high/medium/low', 'evidence': 'supporting text'}]}")
 
-    # Define DSPy module for demographic and medication prediction
-    class DemographicAndMedicationPredictor(dspy.Module):
+    # Define DSPy module for demographic, medication, and adverse events prediction
+    class DemographicMedicationAndAdverseEventsPredictor(dspy.Module):
         def __init__(self):
             super().__init__()
-            self.predict = dspy.ChainOfThought(DemographicAndMedicationPrediction)
+            self.predict = dspy.ChainOfThought(DemographicMedicationAndAdverseEventsPrediction)
 
         def forward(self, content):
             # Truncate content if too long
@@ -98,12 +98,12 @@ def create_dspy_agent():
             return self.predict(content=content)
 
     # Create and return the agent
-    agent = DemographicAndMedicationPredictor()
+    agent = DemographicMedicationAndAdverseEventsPredictor()
     return agent
 
 
 async def process_with_dspy_agent(agent, content, url):
-    """Process content using DSPy demographic and medication predictor.
+    """Process content using DSPy demographic, medication, and adverse events predictor.
 
     Args:
         agent: DSPy agent instance
@@ -111,7 +111,7 @@ async def process_with_dspy_agent(agent, content, url):
         url (str): Source URL for reference
 
     Returns:
-        dict: Processed content with demographic and medication predictions
+        dict: Processed content with demographic, medication, and adverse event predictions
     """
     if not agent:
         return {
@@ -122,7 +122,7 @@ async def process_with_dspy_agent(agent, content, url):
         }
 
     try:
-        # Use DSPy agent to predict demographics and extract medications
+        # Use DSPy agent to predict demographics, medications, and adverse events
         result = agent(content=content)
 
         # Parse the JSON response
@@ -143,7 +143,7 @@ async def process_with_dspy_agent(agent, content, url):
             'senior': ' (65+)'
         }
 
-        # Display the demographic and medication predictions
+        # Display the demographic, medication, and adverse events predictions
         print(f"\n{'-' * 20} Predicted Demographics {'-' * 20}")
 
         if isinstance(predictions, dict) and 'persons' in predictions:
@@ -169,11 +169,25 @@ async def process_with_dspy_agent(agent, content, url):
                 else:
                     print(f"  Medications: None identified")
 
+                # Display adverse events if present
+                adverse_events = person.get('adverse_events', [])
+                if adverse_events and isinstance(adverse_events, list):
+                    print(f"  Adverse Events:")
+                    for event in adverse_events:
+                        event_desc = event.get('event', 'unknown')
+                        related_med = event.get('related_medication')
+                        if related_med:
+                            print(f"    • {event_desc} (related to: {related_med})")
+                        else:
+                            print(f"    • {event_desc}")
+                else:
+                    print(f"  Adverse Events: None identified")
+
                 print(f"  Confidence: {person.get('confidence', 'unknown')}")
                 print(f"  Evidence: {person.get('evidence', 'not provided')}")
                 print()
         else:
-            print("Demographic and medication predictions:", predictions)
+            print("Demographic, medication, and adverse events predictions:", predictions)
 
         print(f"{'-' * 60}")
 
@@ -184,7 +198,7 @@ async def process_with_dspy_agent(agent, content, url):
         }
 
     except Exception as e:
-        print(f"✗ Error analyzing demographics and medications with DSPy: {e}")
+        print(f"✗ Error analyzing demographics, medications, and adverse events with DSPy: {e}")
         return {
             "url": url,
             "demographics": None,
