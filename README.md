@@ -117,3 +117,7 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 ---
 
 *This repository serves as a comprehensive reference for understanding and implementing AI in pharmacovigilance, from foundational concepts to practical applications.*
+
+---
+
+*Images in this repository are AI generated.*
