@@ -59,6 +59,9 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 - Automated extraction from healthcare forums
 - Real-time adverse event detection from web sources
 
+**Architecture Diagram**:
+![AI Agent for Healthcare Content Analysis](./agent/diagram.png)
+
 **Resources**:
 - 🐍 [Source Code](./agent/)
 
@@ -76,7 +79,7 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 1. **[AI Agents in Medicine](./ai-agents-in-medicine/)** - Broader healthcare context
 2. **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
 3. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Specific applications to drug safety
-4. **[Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)** - Detailed research findings
+4. **[Detailed Research Findings](./ai-in-pharmacovigilance/)** - Comprehensive overview of AI in PV
 
 ### For Technical Implementers
 1. **[What is an LLM?](./what-is-an-llm/)** - Technical foundations
@@ -84,7 +87,7 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 3. **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
 4. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Implementation considerations
 5. **[AI Agent for Healthcare Content Analysis](./agent/)** - Practical implementation
-6. **[Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)** - Performance metrics and case studies
+6. **[Performance Metrics and Case Studies](./ai-in-pharmacovigilance/)** - Detailed research findings with performance metrics
 
 ---
 
