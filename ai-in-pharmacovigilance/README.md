@@ -1,5 +1,7 @@
 # Artificial Intelligence in Pharmacovigilance: Advances in Adverse Event Detection, Signal Management, and Regulatory Reporting
 
+![AI in Pharmacovigilance Infographic](./infographic.png)
+
 ## Abstract 
 
 The exponential growth of pharmacovigilance data has outpaced traditional manual methods. This paper provides a current overview of artificial intelligence (AI) applications in adverse event (AE) lifecycle management, including automated case processing, signal detection, causality assessment, duplicate screening, and regulatory reporting. Modern machine learning and natural language processing systems achieve F1-scores of 0.66–0.97 for AE extraction from unstructured sources, AUC values above 0.92 in signal detection, and near-perfect precision in duplicate identification across over 30 million records. Large language models enable 60–100% accurate ICSR structuring under human oversight, while predictive analytics facilitate risk-based triage and signal detection 7–22 months earlier than conventional methods. Key regulatory frameworks—FDA (2025 draft guidance), EMA (2024–2028 AI workplan), ICH, and CIOMS—stress validation, transparency, bias mitigation, and ongoing monitoring. Challenges remain in data heterogeneity, algorithmic bias, explainability, and governance of generative AI. Hybrid human–AI workflows, federated learning, and explainable AI are poised to transform pharmacovigilance from reactive case management to proactive, real-time safety surveillance.
