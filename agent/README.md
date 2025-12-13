@@ -147,6 +147,18 @@ Cache: 5 files (2.34 MB)
 - 24-hour TTL by default
 - JSON format with metadata
 
+### Chain of Thought Approach
+
+This application leverages a "Chain of Thought" approach through DSPy to improve the accuracy and reliability of extraction. Rather than making direct predictions, the AI agent breaks down the analysis into logical reasoning steps:
+
+1. **Content Understanding**: First analyzes the text to comprehend context and identify relevant sections
+2. **Entity Identification**: Locates mentions of people, medications, and potential adverse events
+3. **Demographic Reasoning**: Determines age groups and genders based on contextual clues
+4. **Relationship Mapping**: Connects medications to adverse events and identifies evidence in the text
+5. **Confidence Assessment**: Evaluates the certainty level of each prediction
+
+This reasoning chain allows the system to provide more accurate results by showing its rationale, making it easier to understand how conclusions were reached and improving trust in the AI's outputs.
+
 ### AI Agent Structure
 ```python
 class DemographicMedicationAndAdverseEventsPrediction(dspy.Signature):
