@@ -6,7 +6,7 @@ Pharmacovigilance (PV) is the science and activities related to detecting, asses
 
 ## 📖 Main Guide
 
-### [Artificial Intelligence in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)
+### [Artificial Intelligence in Pharmacovigilance](./ai-in-pharmacovigilance/)
 
 A comprehensive overview of AI applications in drug safety monitoring, covering:
 
@@ -17,7 +17,6 @@ A comprehensive overview of AI applications in drug safety monitoring, covering:
 - **Future Trends**: From reactive to proactive pharmacovigilance with predictive analytics
 
 **Resources**:
-- 📖 [Full Guide](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)
 - 📊 [Themed Presentation](./ai-in-pharmacovigilance/AI_in_Pharmacovigilance_Themed.pptx)
 - 📄 [Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)
 
@@ -27,17 +26,17 @@ A comprehensive overview of AI applications in drug safety monitoring, covering:
 
 To fully understand AI applications in pharmacovigilance, review these core concepts:
 
-### 1. [What is an LLM?](./what-is-an-llm/what-is-an-llm.md)
+### 1. [What is an LLM?](./what-is-an-llm/)
 - Learn about Large Language Models, their architecture, and how they process language
 - Topics covered: Transformer architecture, tokenization, embeddings, and text generation
 - **Visual Guide**: [what-is-an-llm.png](./what-is-an-llm/what-is-an-llm.png)
 
-### 2. [What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)
+### 2. [What is an AI Agent?](./what-is-an-agent/)
 - Understanding AI agents: autonomous, goal-oriented, interactive, and adaptive systems
 - The perception-reason-action-learning cycle
 - **Visual Guide**: [what-is-an-agent.png](./what-is-an-agent/what-is-an-agent.png)
 
-### 3. [AI Agents in Medicine](./ai-agents-in-medicine/ai-agents-in-medicine.md)
+### 3. [AI Agents in Medicine](./ai-agents-in-medicine/)
 - Key applications in healthcare:
   - **Diagnostic Support**: Analyzing medical images and patient data
   - **Drug Discovery & Development**: Accelerating pharmaceutical research
@@ -45,7 +44,7 @@ To fully understand AI applications in pharmacovigilance, review these core conc
   - **Virtual Health Assistants**: 24/7 patient support systems
 - **Visual Guide**: [ai-agents-in-medicine.png](./ai-agents-in-medicine/ai-agents-in-medicine.png)
 
-### 4. [How LLMs Work](./how-llms-work/how-llms-work.md)
+### 4. [How LLMs Work](./how-llms-work/)
 - Learn the core mechanics of Large Language Models: training, tokenization, transformer architecture, output prediction, and fine-tuning.
 - Topics covered: Autocomplete on steroids, statistical structure of language, attention mechanism, RLHF.
 - **Visual Guide**: [how-llms-work.png](./how-llms-work/how-llms-work.png)
@@ -65,7 +64,6 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 - Real-time adverse event detection from web sources
 
 **Resources**:
-- 📖 [Full Documentation](./agent/README.md)
 - 🐍 [Source Code](./agent/)
 
 ---
@@ -73,22 +71,22 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 ## 🎯 Study Path
 
 ### For Beginners
-1. Start with **[What is an LLM?](./what-is-an-llm/what-is-an-llm.md)** - Understand the fundamentals of Large Language Models
-2. Review **[What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)** - Learn about autonomous AI systems
-3. Review **[How LLMs Work](./how-llms-work/how-llms-work.md)** - Learn the core mechanics of LLMs
-4. Read **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)** - Main content
+1. Start with **[What is an LLM?](./what-is-an-llm/)** - Understand the fundamentals of Large Language Models
+2. Review **[What is an AI Agent?](./what-is-an-agent/)** - Learn about autonomous AI systems
+3. Review **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
+4. Read **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Main content
 
 ### For Healthcare Professionals
-1. **[AI Agents in Medicine](./ai-agents-in-medicine/ai-agents-in-medicine.md)** - Broader healthcare context
-2. **[How LLMs Work](./how-llms-work/how-llms-work.md)** - Learn the core mechanics of LLMs
-3. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)** - Specific applications to drug safety
+1. **[AI Agents in Medicine](./ai-agents-in-medicine/)** - Broader healthcare context
+2. **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
+3. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Specific applications to drug safety
 4. **[Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)** - Detailed research findings
 
 ### For Technical Implementers
-1. **[What is an LLM?](./what-is-an-llm/what-is-an-llm.md)** - Technical foundations
-2. **[What is an AI Agent?](./what-is-an-agent/what-is-an-agent.md)** - Agent architectures
-3. **[How LLMs Work](./how-llms-work/how-llms-work.md)** - Learn the core mechanics of LLMs
-4. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/ai-in-pharmacovigilance.md)** - Implementation considerations
+1. **[What is an LLM?](./what-is-an-llm/)** - Technical foundations
+2. **[What is an AI Agent?](./what-is-an-agent/)** - Agent architectures
+3. **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
+4. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Implementation considerations
 5. **[AI Agent for Healthcare Content Analysis](./agent/)** - Practical implementation
 6. **[Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)** - Performance metrics and case studies
 

@@ -1,3 +1,7 @@
+# How LLMs Work
+
+![How LLMs Work](./how-llms-work.png)
+
 ### **The Core Concept: "Autocomplete on Steroids"**
 
 At its simplest level, an LLM is a prediction engine. Just like your phone suggests the next word when you are texting, an LLM is trained to predict the next piece of text based on everything it has seen before.
