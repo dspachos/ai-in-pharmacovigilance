@@ -2,6 +2,110 @@
 
 A Python application that fetches web content and uses AI (DSPy) to extract demographic information, medications, and adverse events from healthcare-related text. This tool is particularly useful for pharmacovigilance, patient forum analysis, and healthcare content monitoring.
 
+## Application Workflow
+
+```text
+┌─────────────────────────────────────────────────────────────────────────────┐
+│                           AI Agent for Healthcare Content Analysis            │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+┌─────────────┐    1. Read URLs    ┌──────────────┐    2. Process URLs    ┌──────────────┐
+│   URLs.txt  │ ───────────────────►│   main.py    │ ─────────────────────►│   Async      │
+│             │                   │              │                     │   Processing │
+│ - URL1      │                   │              │                     │              │
+│ - URL2      │                   │              │                     │              │
+│ - URL3      │                   │              │                     │              │
+└─────────────┘                   └──────────────┘                     └─────┬────────┘
+                                                                            │
+                                                                            │ 3. For each URL
+                                                                            │
+         ┌────────────────────────────────────────────────────────────────▼────────────────┐
+         │                         WebContentFetcher                                       │
+         │                                                                               │
+         │  ┌─────────────┐    4a. Check Cache    ┌────────────┐    4b. If not cached   │
+         │  │   Cache     │ ◄─────────────────── │   URL      │ ──────────────────────►│
+         │  │             │                      │            │                       │
+         │  │ [URL].json  │                      │  www.site  │                       │
+         │  │ TTL: 24h    │                      │  .com      │                       │
+         │  └─────────────┘                      └────────────┘                       │
+         │         ▲                                                                   │
+         │         │ 5. Store in Cache                                                   │
+         │         │                                                                   │
+         │  ┌───────┴───────┐                                                           │
+         │  │   Content     │ ────────────────────────────────────────────────────────┘
+         │  │   Parser      │
+         │  │               │    6. Parse HTML & Extract Readable Content
+         │  │ readability   │
+         │  │   lib         │
+         │  └───────────────┘
+         │         │
+         │         ▼
+         │  ┌───────────────┐
+         │  │   Clean Text  │
+         │  │   Content     │
+         │  └───────────────┘
+         └─────────────────────────────────────────────────────────────────────────────┘
+                                                                 │
+                                                                 │ 7. Send to AI
+                                                                 ▼
+         ┌─────────────────────────────────────────────────────────────────────────────┐
+         │                          DSPy AI Agent                                       │
+         │                                                                               │
+         │  ┌─────────────────────────────────────────────────────────────────────┐    │
+         │  │           DemographicMedicationAndAdverseEventsPredictor             │    │
+         │  │                                                                     │    │
+         │  │  ┌──────────────┐    8. Analyze Content    ┌─────────────────┐     │    │
+         │  │  │   Chain of   │ ──────────────────────►│  LLM API Call   │     │    │
+         │  │  │   Thought    │                       │  (GPT/Claude)    │     │    │
+         │  │  │              │                       │                 │     │    │
+         │  │  └──────────────┘                       └─────────────────┘     │    │
+         │  │         │                                           │             │    │
+         │  │         ▼                                           ▼             │    │
+         │  │  ┌─────────────────┐    9. Extract Information   ┌────────────┐    │    │
+         │  │  │  Prediction     │ ◄───────────────────────── │   JSON     │    │    │
+         │  │  │  Engine         │                           │   Output   │    │    │
+         │  │  │                 │                           │            │    │    │
+         │  │  │ • Age Groups    │                           │ persons: [│    │    │
+         │  │  │ • Gender        │                           │   {        │    │    │
+         │  │  │ • Medications   │                           │     age_   │    │    │
+         │  │  │ • Adverse       │                           │     group, │    │    │
+         │  │  │   Events        │                           │     gender│    │    │
+         │  │  │ • Confidence    │                           │   }       │    │    │
+         │  │  │ • Evidence      │                           │ ]          │    │    │
+         │  │  └─────────────────┘                           └────────────┘    │    │
+         │  └─────────────────────────────────────────────────────────────────────┘    │
+         └─────────────────────────────────────────────────────────────────────────────┘
+                                                                 │
+                                                                 │ 10. Display Results
+                                                                 ▼
+         ┌─────────────────────────────────────────────────────────────────────────────┐
+         │                           Output Display                                      │
+         │                                                                               │
+         │  ┌─────────────────────────────────────────────────────────────────────┐    │
+         │  │                           Person 1                                   │    │
+         │  │                                                                     │    │
+         │  │  Age Group: adult (26-45)                                          │    │
+         │  │  Gender: male                                                      │    │
+         │  │  Medications:                                                      │    │
+         │  │    • Sertraline - 50mg                                            │    │
+         │  │    • Ibuprofen - 400mg as needed                                  │    │
+         │  │  Adverse Events:                                                   │    │
+         │  │    • Nausea (related to: Sertraline)                              │    │
+         │  │    • Drowsiness                                                   │    │
+         │  │    • Dry mouth                                                    │    │
+         │  │  Confidence: high                                                  │    │
+         │  │  Evidence: "Started experiencing nausea after beginning..."       │    │
+         │  └─────────────────────────────────────────────────────────────────────┘    │
+         │                                                                               │
+         │  ┌─────────────────────────────────────────────────────────────────────┐    │
+         │  │                           Person 2                                   │    │
+         │  │  ...                                                                 │    │
+         │  └─────────────────────────────────────────────────────────────────────┘    │
+         │                                                                               │
+         │  Cache Status: 5 files (2.34 MB)                                            │
+         └─────────────────────────────────────────────────────────────────────────────┘
+```
+
 ## Features
 
 - **Web Content Fetching**: Fetches and parses readable content from web pages using async requests

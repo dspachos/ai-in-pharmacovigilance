@@ -16,10 +16,6 @@ A comprehensive overview of AI applications in drug safety monitoring, covering:
 - **Real-world Applications**: COVID-19 vaccine surveillance, duplicate detection systems
 - **Future Trends**: From reactive to proactive pharmacovigilance with predictive analytics
 
-**Resources**:
-- 📊 [Themed Presentation](./ai-in-pharmacovigilance/AI_in_Pharmacovigilance_Themed.pptx)
-- 📄 [Academic Paper](./paper/Artificial%20Intelligence%20in%20Pharmacovigilance_%20Advances%20in%20Adverse%20Event%20Detection,%20Signal%20Management,%20and%20Regulatory%20Reporting.docx)
-
 ---
 
 ## 📚 Foundational Knowledge
