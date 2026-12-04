@@ -72,7 +72,7 @@ https://dspachos.github.io/ai-in-pharmacovigilance/lecture/
 | 12 | Cell b = 18,008; cell c = 102,457; cell d = 20,933,617 | Computed from the four totals above | Computed |
 | 12 | ROR = 0.87, 95 percent confidence interval 0.70 to 1.09 | Computed: (77/18,008) / (102,457/20,933,617); Woolf's method for the interval | Computed |
 
-## Part 3. One agent, one thread
+## Part 3. One prototype, one thread
 
 | Slide | Claim or number | Source | Result |
 |---|---|---|---|

@@ -168,13 +168,13 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <div style="margin-top:90px">
     <div class="kicker">School of Medicine · Course: AI in Pharmacovigilance</div>
     <h1 style="font-size:104px">AI in Pharmacovigilance</h1>
-    <p class="lead" style="margin-top:10px">What a language model does, where it fails on real patient posts, and what the regulators expect from it.</p>
+    <p class="lead" style="margin-top:10px">What a language model is, what a first prototype extracts from real patient posts, and what the regulators expect.</p>
   </div>
   <div style="position:absolute;left:96px;bottom:110px;font-size:26px"><b>Dimitris Spachos</b><div style="color:#94a3b8;font-size:20px">School of Medicine</div></div>
   <div style="position:absolute;right:96px;bottom:110px;color:#64748b;font-size:18px">2026</div>
   <p class="abbr"><b>AI</b>, artificial intelligence.</p>
   <p class="src" style="color:#64748b">Source: the ledger of every number in this lecture is lecture/SOURCES.md in the repository.</p>
-  <div class="notes">[00:00] Welcome. Two sentences on the plan: first what a language model is and why it invents things, then where AI sits in pharmacovigilance today, then my own agent on one real patient thread, and last the rules, bias and privacy. Tell the audience that every number on the slides has a checked source, and that the source list is in lecture/SOURCES.md next to this deck. The title line "2026" is the only text to change if the lecture has an exact date.</div>
+  <div class="notes">[00:00] Welcome. Two sentences on the plan: first what a language model is and why it invents things, then where AI sits in pharmacovigilance today, then my own agent on one real patient thread, and last the rules, bias and privacy. Tell the audience that every number on the slides has a checked source, and that the source list is in lecture/SOURCES.md next to this deck. The title line "2026" is the only text to change if the lecture has an exact date. Say that the agent in part 3 is a demonstration prototype, built for this lecture.</div>
 </section>
 
 <!-- 2 -->
@@ -185,7 +185,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
     <tr><th style="width:70px">Part</th><th>Question</th><th style="width:140px">Minutes</th></tr>
     <tr><td>1</td><td>What is a language model, and why does it invent things?</td><td class="n">7</td></tr>
     <tr><td>2</td><td>Where does AI work in pharmacovigilance today?</td><td class="n">8</td></tr>
-    <tr><td>3</td><td>One agent on one patient thread: what it found and what it got wrong</td><td class="n">16</td></tr>
+    <tr><td>3</td><td>One prototype on one patient thread: what it found and what the next version adds</td><td class="n">16</td></tr>
     <tr><td>4</td><td>Regulation, bias and privacy</td><td class="n">9</td></tr>
     <tr><td>5</td><td>Questions</td><td class="n">12</td></tr>
     <tr><td></td><td>Spare time</td><td class="n">3</td></tr>
@@ -334,14 +334,14 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 13 -->
-<section class="slide dark" id="s13" data-section="Part 3 · One agent, one thread">
-  <div style="margin-top:150px"><div class="kicker">Part 3</div><h1 style="color:#fff">One agent, one thread, 18 posts</h1><p class="lead" style="max-width:1100px">I built a small agent that reads a patient forum and extracts persons, drugs and events. Here is what it did on a real thread.</p></div>
+<section class="slide dark" id="s13" data-section="Part 3 · One prototype, one thread">
+  <div style="margin-top:150px"><div class="kicker">Part 3</div><h1 style="color:#fff">One prototype, one thread, 18 posts</h1><p class="lead" style="max-width:1100px">I built a small prototype that reads a patient forum and extracts persons, drugs and events. Here is what it did on a real thread, and what the next version adds.</p></div>
   <p class="src" style="color:#64748b">Source: slides 14 to 24; agent/main.py and agent/example-ouput.md in this repository.</p>
-  <div class="notes">[17:30] Thirty seconds. This part is 16 minutes and uses one thread and one run. I call the writers Poster 1 to Poster 18. Their names and handles stay out of the lecture, on purpose: that is part of the privacy point in part 4.</div>
+  <div class="notes">[17:30] Thirty seconds. This part is 16 minutes and uses one thread and one run. The agent is a demonstration prototype, version 0, built for this lecture. The point of the part is what a first prototype already gives and what the next version adds, one improvement per slide. I call the writers Poster 1 to Poster 18. Their names and handles stay out of the lecture, on purpose: that is part of the privacy point in part 4.</div>
 </section>
 
 <!-- 14 -->
-<section class="slide" id="s14" data-section="Part 3 · One agent, one thread">
+<section class="slide" id="s14" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · The thread</div>
   <h2>The thread runs from January 2020 to November 2025: 18 posts by 14 writers.</h2>
   <div class="chart" id="c-thread" style="height:480px;margin-top:0"></div>
@@ -351,21 +351,21 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 </section>
 
 <!-- 15 -->
-<section class="slide" id="s15" data-section="Part 3 · One agent, one thread">
+<section class="slide" id="s15" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · How the agent works</div>
-  <h2>The agent fetches the page, keeps a cached copy, cuts the text at 8000 characters, and then asks the model.</h2>
+  <h2>The prototype fetches the page, keeps a cached copy, cuts the text at 8000 characters, and then asks the model.</h2>
   <div class="chart" id="c-pipe" style="height:260px;margin-top:8px"></div>
   <div class="grid2" style="margin-top:18px">
     <p style="font-size:23px;color:#334155">The fetcher reads the page as a browser would and keeps only the readable text. The cache stores one JSON file per URL, named by the MD5 of the URL, for 24 hours.</p>
-    <p style="font-size:23px;color:#334155">The model call uses DSPy with a ChainOfThought module. Temperature is 0, so the same input gives nearly the same output. The amber box is the cut that loses data.</p>
+    <p style="font-size:23px;color:#334155">The model call uses DSPy with a ChainOfThought module. Temperature is 0, so the same input gives nearly the same output. The amber box is the 8000-character limit. Slide 23 shows its effect and the fix.</p>
   </div>
   <p class="abbr"><b>JSON</b>, JavaScript Object Notation, a text format for structured data. <b>URL</b>, uniform resource locator, a web address. <b>MD5</b>, a hash function that turns a text into a short fingerprint. <b>DSPy</b>, a programming framework for language models.</p>
   <p class="src">Source: agent/main.py, agent/fetcher.py, agent/cache.py, agent/pyproject.toml, this repository.</p>
-  <div class="notes">[19:30] Eighty seconds. Six boxes. One: a list of URLs. Two: the fetcher sends a browser user agent and parses the HTML with a readability library, so only the article text remains. Three: the cache. The URL becomes an MD5 hash, and the file agent/.cache/476f9ca8...json holds the thread. That file is the raw material for the rest of the lecture. Four: the forward method cuts the text at 8000 characters and adds three dots. Five: the model, through the DSPy library, with a ChainOfThought module. Six: a JSON object. The cut in the amber box exists because the model has a limit on input length. I come back to it on slide 23, because it matters.</div>
+  <div class="notes">[19:30] Eighty seconds. Six boxes. One: a list of URLs. Two: the fetcher sends a browser user agent and parses the HTML with a readability library, so only the article text remains. Three: the cache. The URL becomes an MD5 hash, and the file agent/.cache/476f9ca8...json holds the thread. That file is the raw material for the rest of the lecture. Four: the forward method cuts the text at 8000 characters and adds three dots. Five: the model, through the DSPy library, with a ChainOfThought module. Six: a JSON object. The cut in the amber box exists because the model has a limit on input length. I come back to it on slide 23, where it is the fifth improvement.</div>
 </section>
 
 <!-- 16 -->
-<section class="slide" id="s16" data-section="Part 3 · One agent, one thread">
+<section class="slide" id="s16" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · The question the agent asks</div>
   <h2>The model gets one instruction: for each person, give an age group, a gender, the drugs, the events and a confidence.</h2>
   <div style="display:grid;grid-template-columns:1fr 520px;gap:44px;align-items:start">
@@ -379,17 +379,17 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 }] }</pre>
     <div>
       <p style="font-size:24px;color:#334155">The model writes its reasoning first, then the JSON. This is the ChainOfThought step.</p>
-      <p style="font-size:24px;color:#334155"><span class="tag red">no time</span> <span class="tag red">no "after stopping"</span> <span class="tag red">no MedDRA</span> <span class="tag red">no interaction field</span></p>
-      <p style="font-size:24px;color:#334155">Remember the four words of a report: patient, drug, event, time. The schema has no place for time.</p>
+      <p style="font-size:24px;color:#334155"><span class="tag amber">next: time</span> <span class="tag amber">next: "after stopping"</span> <span class="tag amber">next: MedDRA</span> <span class="tag amber">next: interaction field</span></p>
+      <p style="font-size:24px;color:#334155">Remember the four words of a report: patient, drug, event, time. The first schema has no place for time yet. That is the first field to add.</p>
     </div>
   </div>
   <p class="abbr"><b>JSON</b>, JavaScript Object Notation, a text format for structured data. <b>MedDRA</b>, Medical Dictionary for Regulatory Activities. <b>DSPy</b>, a programming framework for language models.</p>
   <p class="src">Source: agent/main.py, the DSPy signature DemographicMedicationAndAdverseEventsPrediction and the ChainOfThought module.</p>
-  <div class="notes">[21:00] Ninety seconds. Read the schema slowly. Age group in six bands. Gender in three values, one of them "unknown". Medications with a name and a dosage. Adverse events with a related medication. A confidence. And an evidence field: the words from the post that support the answer. The evidence field is the best part of the design, because it lets a reviewer check each line against the text in seconds. Now the red tags. There is no field for the time of the event, so the output cannot say "after stopping". There is no field for an interaction between two drugs. There is no MedDRA term. Each of these gaps becomes an error in the next slides. Temperature 0: the output is stable but not correct. Stability and correctness are different things.</div>
+  <div class="notes">[21:00] Ninety seconds. Read the schema slowly. Age group in six bands. Gender in three values, one of them "unknown". Medications with a name and a dosage. Adverse events with a related medication. A confidence. And an evidence field: the words from the post that support the answer. The evidence field is the best part of the design, because it lets a reviewer check each line against the text in seconds. Now the amber tags. They name the fields that the next version adds: the time of the event, so that the output can say "after stopping"; an interaction between two drugs; a MedDRA term. The next five slides take them one by one. Temperature 0: the output is stable. Stability is good for a demonstration. It says nothing about correctness, which is why a reviewer checks the draft.</div>
 </section>
 
 <!-- 17 -->
-<section class="slide" id="s17" data-section="Part 3 · One agent, one thread">
+<section class="slide" id="s17" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · The output</div>
   <h2>It returned 8 persons with 33 events. 14 people wrote in the thread.</h2>
   <div style="display:grid;grid-template-columns:1fr 420px;gap:44px;align-items:start">
@@ -406,15 +406,15 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
     </table>
     <div>
       <div class="kpi sm">8 of 14</div><div class="kpi-label">writers became a person in the output</div>
-      <div class="kpi sm amber" style="margin-top:26px">6</div><div class="kpi-label">writers were never extracted: Posters 2, 4, 6, 16, 17 and 18</div>
+      <div class="kpi sm amber" style="margin-top:26px">6</div><div class="kpi-label">writers are not in the output yet: Posters 2, 4, 6, 16, 17 and 18</div>
     </div>
   </div>
   <p class="src">Source: agent/example-ouput.md, the output of the run; the thread in agent/.cache.</p>
-  <div class="notes">[22:30] Ninety seconds. This is the real output, in the file example-ouput.md. Eight persons, 33 events in total. The poster column is my own match between the output and the thread; the agent does not give it, but the evidence field makes the match easy. Six writers were not extracted. Posters 2, 4 and 6 wrote short answers, a few words each. Posters 16, 17 and 18 wrote in November 2025, and the model never saw their posts; slide 23 shows why. Five of the eight persons carry the confidence "high". Hold that fact for the next five slides, because some of the "high" lines are wrong.</div>
+  <div class="notes">[22:30] Ninety seconds. This is the real output, in the file example-ouput.md. Eight persons, 33 events in total. The poster column is my own match between the output and the thread; the agent does not give it, but the evidence field makes the match easy. Six writers are not in the output yet. Posters 2, 4 and 6 wrote short answers, a few words each; a second pass over short posts would pick them up. Posters 16, 17 and 18 wrote in November 2025, after the 8000-character cut; slide 23 shows the one-line fix. Five of the eight persons carry the confidence "high". Hold that fact for the next five slides: a confidence score is a self-rating, so a reviewer checks every line.</div>
 </section>
 
 <!-- 18 -->
-<section class="slide" id="s18" data-section="Part 3 · One agent, one thread">
+<section class="slide" id="s18" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · What went well</div>
   <h2>The drug, the dose and the quoted symptoms are right for all 8 persons.</h2>
   <div class="grid3" style="margin-top:12px">
@@ -422,96 +422,96 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
     <div class="card top step" style="--d:.25s"><h3>33 of 33 events have a quote</h3><p>The evidence field holds the words of the post. A reviewer can check each line against the source in seconds.</p></div>
     <div class="card top step" style="--d:.5s"><h3>3 of 8 genders say "unknown"</h3><p>Where the model used "unknown", the text has no gender. The vocabulary allows the honest answer.</p></div>
   </div>
-  <p style="font-size:24px;color:#334155;margin-top:26px">This is the level of a careful first draft: right on the nouns, wrong on the structure. The next five slides are about the structure.</p>
+  <p style="font-size:24px;color:#334155;margin-top:26px">This is the level of a careful first draft. The next five slides show what the next version adds, one field at a time.</p>
   <p class="src">Source: agent/example-ouput.md compared by hand with the thread text in agent/.cache.</p>
-  <div class="notes">[24:00] Sixty seconds. Give the tool its due. The doses are right in all eight persons, and the model wrote "null" for Person 5, where the post gives no dose. The brand name in Poster 15 became "amitriptyline". Every event comes with the sentence that supports it, and the three "unknown" genders are correct. If I had to read 18 posts and write a summary in two minutes, this is a good start. The errors are not in the nouns. They are in what the schema cannot hold: time, interactions, MedDRA, and the difference between a guess and a fact.</div>
+  <div class="notes">[24:00] Sixty seconds. Give the tool its due. The doses are right in all eight persons, and the model wrote "null" for Person 5, where the post gives no dose. The brand name in Poster 15 became "amitriptyline". Every event comes with the sentence that supports it, and the three "unknown" genders are correct. If I had to read 18 posts and write a summary in two minutes, this is a good start, and that is the job of version 0: a draft with quotes. What the next version adds is not in the nouns. It is in the schema: time, interactions, MedDRA, and a clear mark for what the text says and what the model infers.</div>
 </section>
 
 <!-- 19 -->
-<section class="slide" id="s19" data-section="Part 3 · One agent, one thread">
-  <div class="kicker">Part 3 · Error 1 · Timing</div>
-  <h2>Withdrawal symptoms come out as "adverse events related to amitriptyline".</h2>
+<section class="slide" id="s19" data-section="Part 3 · One prototype, one thread">
+  <div class="kicker">Part 3 · Next version · 1 · Timing</div>
+  <h2>The prototype keeps the symptoms and not the timing, so withdrawal comes out as "adverse events".</h2>
   <div class="grid2" style="margin-top:6px">
     <div class="card top t-amber"><h3>What Poster 1 wrote</h3><p class="quote">"After taking 10mg amitriptyline for just five weeks I decided to reduce the dose and come off it. Surely I can't be experiencing these horrible feelings (anxiety, nausea, shakes) ..."</p></div>
-    <div class="card top t-red"><h3>What the agent returned for Person 1</h3><p>anxiety, related to: Amitriptyline<br>nausea, related to: Amitriptyline<br>shakes, related to: Amitriptyline<br><span class="muted">Confidence: medium</span></p></div>
+    <div class="card top"><h3>What the prototype returned for Person 1</h3><p>anxiety, related to: Amitriptyline<br>nausea, related to: Amitriptyline<br>shakes, related to: Amitriptyline<br><span class="muted">Confidence: medium</span></p></div>
   </div>
-  <p style="font-size:24px;color:#334155;margin-top:20px">All 33 events are symptoms that started after a dose drop or after stopping. The schema has no field for time, so the output cannot say "after stopping". The label on the SmPC says the same: abrupt cessation can cause withdrawal symptoms.</p>
+  <p style="font-size:24px;color:#334155;margin-top:20px">All 33 events are symptoms that started after a dose drop or after stopping. The next version adds a time field, so that the output can say "after stopping". The label on the SmPC agrees: abrupt cessation can cause withdrawal symptoms.</p>
   <p class="abbr"><b>SmPC</b>, summary of product characteristics, the product information of a medicine. <b>ICH</b>, International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. <b>E2D(R1)</b>, the ICH guideline on definitions and standards for individual case safety reports.</p>
   <p class="src">Source: agent/example-ouput.md; ICH E2D(R1), 2025, section 2.2 (a report has a point in time); emc SmPC, Amitriptyline 10 mg film-coated tablets, section 4.4, updated 6 Jun 2025.</p>
-  <div class="notes">[25:00] Ninety seconds. Read the quote. The person says it in plain words: the feelings came after the dose came down. The agent keeps the three symptoms and drops the one fact that gives them meaning. Every event in the output has this shape, because the schema only has "event" and "related_medication". A pharmacovigilance reviewer would code these as withdrawal symptoms with a time after the last dose, and the product information supports that: the UK SmPC for amitriptyline says that abrupt cessation after prolonged use can cause withdrawal symptoms such as headache, malaise, insomnia and irritability, and that the drug should be withdrawn gradually over several weeks. Why it matters: an adverse reaction on treatment and a withdrawal symptom after treatment are different safety questions, with different signals and different label text. One sentence for the clinicians: a forum about withdrawal is a signal about stopping, not only about the drug.</div>
+  <div class="notes">[25:00] Ninety seconds. Read the quote. The person says it in plain words: the feelings came after the dose came down. The prototype keeps the three symptoms and does not keep the one fact that gives them meaning, because the schema has only "event" and "related_medication". Every event in the output has this shape. A pharmacovigilance reviewer would code these as withdrawal symptoms with a time after the last dose, and the product information supports that: the UK SmPC for amitriptyline says that abrupt cessation after prolonged use can cause withdrawal symptoms such as headache, malaise, insomnia and irritability, and that the drug should be withdrawn gradually over several weeks. The improvement is small and clear: one field for the time of the event and one for "after stopping". Why it matters: an adverse reaction on treatment and a withdrawal symptom after treatment are different safety questions, with different signals and different label text. One sentence for the clinicians: a forum about withdrawal is a signal about stopping, not only about the drug.</div>
 </section>
 
 <!-- 20 -->
-<section class="slide" id="s20" data-section="Part 3 · One agent, one thread">
-  <div class="kicker">Part 3 · Error 2 · Interactions</div>
-  <h2>The one real drug interaction in the thread never reaches the output.</h2>
+<section class="slide" id="s20" data-section="Part 3 · One prototype, one thread">
+  <div class="kicker">Part 3 · Next version · 2 · Interactions</div>
+  <h2>The one drug interaction in the thread is in the text, and not in the output yet.</h2>
   <div class="grid2" style="margin-top:6px">
     <div class="card top t-amber"><h3>What Poster 3 wrote</h3><p class="quote">"I've been taking Amitriptyline 10mg for over 8 years. I recently had to go on some blood thinners and was told that there could be an interaction between the two, so I stopped taking the Amitriptyline cold turkey. Since then ..."</p></div>
-    <div class="card top t-red"><h3>What the agent returned for Person 2</h3><p><b>Medications:</b> Amitriptyline 10 mg<br><b>Adverse events:</b> 8, all related to amitriptyline<br><b>Confidence:</b> high</p></div>
+    <div class="card top"><h3>What the prototype returned for Person 2</h3><p><b>Medications:</b> Amitriptyline 10 mg<br><b>Adverse events:</b> 8, all related to amitriptyline<br><b>Confidence:</b> high</p></div>
   </div>
-  <p style="font-size:24px;color:#334155;margin-top:20px">The blood thinner is in the evidence text and not in the medications list. ICH E2D asks for at least one suspect or interacting drug in every report. The interaction was the reason this patient stopped.</p>
+  <p style="font-size:24px;color:#334155;margin-top:20px">The blood thinner is in the evidence text and not in the medications list. ICH E2D asks for at least one suspect or interacting drug in every report, so an "interacting drug" field is the next addition. The interaction was the reason this patient stopped.</p>
   <p class="abbr"><b>ICH</b>, International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. <b>E2D(R1)</b>, the ICH guideline on definitions and standards for individual case safety reports.</p>
   <p class="src">Source: agent/example-ouput.md, Person 2; ICH E2D(R1), 2025, section 2.2.</p>
-  <div class="notes">[26:30] Ninety seconds. This is the most clinical sentence in the thread. A patient on amitriptyline for eight years starts an anticoagulant, is told about an interaction, stops the antidepressant at once, and gets severe symptoms. The agent copied the sentence into its evidence field and then listed one drug. ICH E2D names "at least one suspect or interacting medicinal product" as a minimum for a valid report, and the interacting drug is exactly what is missing here. The same gap repeats: Poster 5 names a second tricyclic, imipramine, Poster 9 names melatonin, and Poster 15 names two other antidepressants. None of them is in the output. Cause: the instruction says "medications the person takes", and the model reads "blood thinners" as a reason, not as a drug. The schema has no field for an interaction, so the model has no reason to keep it. The "high" confidence is about the eight symptoms, not about the missing drug.</div>
+  <div class="notes">[26:30] Ninety seconds. This is the most clinical sentence in the thread. A patient on amitriptyline for eight years starts an anticoagulant, is told about an interaction, stops the antidepressant at once, and gets severe symptoms. The prototype copied the sentence into its evidence field and then listed one drug. ICH E2D names "at least one suspect or interacting medicinal product" as a minimum for a valid report, and the interacting drug is the field to add. The same pattern repeats: Poster 5 names a second tricyclic, imipramine, Poster 9 names melatonin, and Poster 15 names two other antidepressants. None of them is in the output. Cause: the instruction says "medications the person takes", and the model reads "blood thinners" as a reason, not as a drug. The next version asks for interacting drugs by name. The "high" confidence covers the eight symptoms, not the missing drug. That is a good reminder that a confidence score covers only what the schema asks for.</div>
 </section>
 
 <!-- 21 -->
-<section class="slide" id="s21" data-section="Part 3 · One agent, one thread">
-  <div class="kicker">Part 3 · Error 3 · Demographics</div>
-  <h2>Gender appears where the text says nothing, and the age is wrong even where the text states it.</h2>
+<section class="slide" id="s21" data-section="Part 3 · One prototype, one thread">
+  <div class="kicker">Part 3 · Next version · 3 · Demographics</div>
+  <h2>The prototype infers a gender the text does not state, and the age band does not match the ages the text states.</h2>
   <table class="t sm" style="margin-top:2px">
-    <tr><th>Person</th><th>Age in the text</th><th>Gender in the text</th><th>Age group in the output</th><th>Gender in the output</th><th>Verdict</th></tr>
-    <tr><td>1</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>female</td><td class="bad">guessed</td></tr>
-    <tr><td>2</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>female</td><td class="bad">guessed</td></tr>
-    <tr><td>3</td><td>28 at the first episode</td><td>none</td><td>young adult (18 to 25)</td><td>unknown</td><td class="bad">age wrong</td></tr>
-    <tr><td>4</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>unknown</td><td>age guessed</td></tr>
-    <tr><td>5</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>male</td><td class="bad">guessed</td></tr>
-    <tr><td>6</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>female</td><td class="bad">guessed</td></tr>
-    <tr><td>7</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>unknown</td><td>age guessed</td></tr>
-    <tr><td>8</td><td><b>27</b></td><td><b>male</b></td><td>young adult (18 to 25)</td><td>male</td><td class="bad">age wrong, gender right</td></tr>
+    <tr><th>Person</th><th>Age in the text</th><th>Gender in the text</th><th>Age group in the output</th><th>Gender in the output</th><th>Status</th></tr>
+    <tr><td>1</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>female</td><td class="amber">gender inferred</td></tr>
+    <tr><td>2</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>female</td><td class="amber">gender inferred</td></tr>
+    <tr><td>3</td><td>28 at the first episode</td><td>none</td><td>young adult (18 to 25)</td><td>unknown</td><td class="amber">band off</td></tr>
+    <tr><td>4</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>unknown</td><td>no age in text</td></tr>
+    <tr><td>5</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>male</td><td class="amber">gender inferred</td></tr>
+    <tr><td>6</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>female</td><td class="amber">gender inferred</td></tr>
+    <tr><td>7</td><td>none</td><td>none</td><td>adult (26 to 45)</td><td>unknown</td><td>no age in text</td></tr>
+    <tr><td>8</td><td><b>27</b></td><td><b>male</b></td><td>young adult (18 to 25)</td><td>male</td><td class="amber">band off, gender from text</td></tr>
   </table>
-  <p style="font-size:24px;color:#334155;margin-top:16px">The text states a gender once and an age twice. The output fills a gender five times. Four of the five are guesses, made from how other writers addressed the poster.</p>
+  <p style="font-size:24px;color:#334155;margin-top:16px">The text states a gender once and an age twice. The prototype fills a gender five times. Four of the five are inferences from how other writers addressed the poster. The next version marks an inference as an inference and defaults to "unknown".</p>
   <p class="src">Source: agent/example-ouput.md compared by hand with the thread text in agent/.cache.</p>
-  <div class="notes">[28:00] Ninety seconds. Count with the audience. Gender: the thread states it one time, in Poster 15. The output states it five times. Four are guesses. The model inferred the gender from the first name that other posters used when they replied. That is a guess dressed as data. Age: the text gives an age twice. Poster 8 was 28 at the first episode and is older now. Poster 15 says "I am a 27 year old male". The output puts both in the 18 to 25 band, which is wrong in both cases. Person 8 has the wrong age group and the confidence "high". The other six age groups have no age in the text at all. Why it matters: demographics drive subgroup analyses, and a database filled with guessed genders will show a false difference between men and women. The correct value exists in the vocabulary: "unknown". The model did not use it enough.</div>
+  <div class="notes">[28:00] Ninety seconds. Count with the audience. Gender: the thread states it one time, in Poster 15. The output states it five times. Four are inferences. The model took the gender from the first name that other posters used when they replied. That is reasonable for a summary, and it is not data for a database. Age: the text gives an age twice. Poster 8 was 28 at the first episode and is older now. Poster 15 says "I am a 27 year old male". The output puts both in the 18 to 25 band, which does not match either age. Person 8 has the band off and the confidence "high". The other six age groups have no age in the text at all. Why it matters: demographics drive subgroup analyses, and a database filled with inferred genders will show a false difference between men and women. The fix is in the instruction: "unknown" when the text does not state it, and a separate field for what the model infers. The vocabulary already has "unknown". The next version uses it as the default.</div>
 </section>
 
 <!-- 22 -->
-<section class="slide" id="s22" data-section="Part 3 · One agent, one thread">
-  <div class="kicker">Part 3 · Error 4 · Coding</div>
-  <h2>The events are free text. Without MedDRA codes, nothing here can enter a safety database.</h2>
+<section class="slide" id="s22" data-section="Part 3 · One prototype, one thread">
+  <div class="kicker">Part 3 · Next version · 4 · Coding</div>
+  <h2>The events are free text. A MedDRA coding step is the next addition, before a safety database can use them.</h2>
   <div class="grid2" style="margin-top:6px">
     <div class="card top t-amber"><h3>Event terms in the output</h3><p>"shakes" · "brain zaps" · "GI issues" · "feeling of passing out" · "hot and cold flushes" · "weird pressure and tingly feeling in left eye and side of head"</p></div>
     <div class="card top"><h3>What E2B(R3) requires for a reaction</h3><p>The reported term, plus a MedDRA code at the Lowest Level Term, plus the MedDRA version. One version per report.</p></div>
   </div>
-  <p style="font-size:24px;color:#334155;margin-top:20px">Patient language is the value of the source and the problem for the database. "Brain zaps" is a good description and not a term. Coding needs a trained coder, a MedDRA browser and a decision.</p>
+  <p style="font-size:24px;color:#334155;margin-top:20px">Patient language is the value of the source. "Brain zaps" is a good description and not a term. The next version suggests MedDRA terms, and a trained coder confirms them.</p>
   <p class="abbr"><b>MedDRA</b>, Medical Dictionary for Regulatory Activities. <b>GI</b>, gastrointestinal, as the agent wrote it from the post. <b>ICH</b>, International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. <b>E2B(R3)</b>, the ICH standard for the electronic format of a report.</p>
   <p class="src">Source: agent/example-ouput.md; ICH E2B(R3) Implementation Guide v5.03, 18 Jul 2025, section 3.2.1.2 and element E.i.2.1.</p>
-  <div class="notes">[29:30] Eighty seconds. Read two or three terms. "Shakes" could be tremor. "Brain zaps" is a patient word for an electric shock sensation. "GI issues" is a sentence, not a diagnosis. None of these strings can be counted with the FAERS terms from slide 12, because the database compares codes, not words. E2B(R3) asks for the reported term and a MedDRA code at the Lowest Level Term, with the MedDRA version, and one version per report. The agent has no MedDRA dictionary and no instruction to code. A coder would do this in a few minutes per case, and the agent could speed that up by suggesting terms. But a suggestion is a draft, and the E2B record needs a person who chose the code.</div>
+  <div class="notes">[29:30] Eighty seconds. Read two or three terms. "Shakes" could be tremor. "Brain zaps" is a patient word for an electric shock sensation. "GI issues" is a sentence, not a diagnosis. None of these strings can be counted with the FAERS terms from slide 12, because the database compares codes, not words. E2B(R3) asks for the reported term and a MedDRA code at the Lowest Level Term, with the MedDRA version, and one version per report. The prototype has no MedDRA dictionary and no instruction to code, so this is the next addition: a coding step that suggests a term for each event. A coder does this in a few minutes per case, and the suggestion saves most of that time. A suggestion is a draft, and the E2B record needs a person who chose the code.</div>
 </section>
 
 <!-- 23 -->
-<section class="slide" id="s23" data-section="Part 3 · One agent, one thread">
-  <div class="kicker">Part 3 · Error 5 · The input</div>
-  <h2>The agent stops reading at 8000 characters. The thread has 9594, so posts 16 to 18 never reached the model.</h2>
+<section class="slide" id="s23" data-section="Part 3 · One prototype, one thread">
+  <div class="kicker">Part 3 · Next version · 5 · Input length</div>
+  <h2>The prototype reads the first 8000 characters. The thread has 9594, so posts 16 to 18 are not in the input yet.</h2>
   <div class="chart" id="c-cut" style="height:300px;margin-top:0"></div>
-  <p style="font-size:23px;color:#334155;margin-top:2px">The cut falls inside post 15, before the sentence where Poster 15 names two other antidepressants. The agent saw 11 of the 14 writers, and extracted 8 of them.</p>
+  <p style="font-size:23px;color:#334155;margin-top:2px">The cut falls inside post 15, before the sentence where Poster 15 names two other antidepressants. The prototype saw 11 of the 14 writers and extracted 8. Raising the limit is a one-line change.</p>
   <p class="src">Source: agent/main.py, line "content = content[:8000] + '...'"; the thread in agent/.cache, 9594 characters of content.</p>
-  <div class="notes">[31:00] Ninety seconds. The code has one line for this: if the text is longer than 8000 characters, keep the first 8000 and add three dots. The thread is 9594 characters. The bar shows every post to scale. Teal posts went to the model in full. Post 15 went in part, and the part that was lost names escitalopram and sertraline and describes the doctors who found nothing. Posts 16, 17 and 18, all from November 2025, never went in. This is not a model error. It is a design choice in my code, and it is silent: the output does not say that something was cut. The lesson for any AI tool in pharmacovigilance: ask what the tool did not read, and whether it tells you.</div>
+  <div class="notes">[31:00] Ninety seconds. The code has one line for this: if the text is longer than 8000 characters, keep the first 8000 and add three dots. The thread is 9594 characters. The bar shows every post to scale. Teal posts went to the model in full. Post 15 went in part, and the part that was cut names escitalopram and sertraline and describes the doctors who found nothing. Posts 16, 17 and 18, all from November 2025, are not in the input. This is not a limit of the model. It is one line in my code, and the next version changes it: a higher limit, or the thread in two parts. The output does not say that something was cut, and the next version should say it. The lesson for any AI tool in pharmacovigilance stays: ask what the tool did not read, and whether it tells you.</div>
 </section>
 
 <!-- 24 -->
-<section class="slide" id="s24" data-section="Part 3 · One agent, one thread">
+<section class="slide" id="s24" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · Why a human stays in the loop</div>
-  <h2>The agent drafts. A trained reviewer decides.</h2>
+  <h2>The prototype drafts. A trained reviewer decides.</h2>
   <div class="grid3" style="margin-top:12px">
-    <div class="card top"><h3>What the agent gives</h3><p>A first draft in seconds: persons, drugs, doses, events, each with a quote.</p></div>
-    <div class="card top t-amber step" style="--d:.25s"><h3>What only a person adds</h3><p>Time. Interactions. Seriousness. Causality. MedDRA codes. The decision that a guessed gender is not data.</p></div>
+    <div class="card top"><h3>What the prototype gives</h3><p>A first draft in seconds: persons, drugs, doses, events, each with a quote.</p></div>
+    <div class="card top t-amber step" style="--d:.25s"><h3>What only a person adds</h3><p>Time. Interactions. Seriousness. Causality. MedDRA codes. The decision that an inferred gender is not data.</p></div>
     <div class="card top t-slate step" style="--d:.5s"><h3>What the rules say</h3><p>CIOMS: human oversight in proportion to risk. EMA: cross-check every output of a language model.</p></div>
   </div>
   <p style="font-size:24px;color:#334155;margin-top:26px">CIOMS separates "human-in-the-loop", where the decision comes from the human and the machine together, from "human-on-the-loop", where the machine decides and a human checks. A forum summary is the first kind.</p>
   <p class="abbr"><b>MedDRA</b>, Medical Dictionary for Regulatory Activities. <b>CIOMS WG XIV</b>, Working Group XIV of the Council for International Organizations of Medical Sciences. <b>EMA</b>, European Medicines Agency. <b>HMA</b>, Heads of Medicines Agencies, the network of the national regulators in Europe.</p>
   <p class="src">Source: CIOMS Working Group XIV report, Geneva 2025, doi:10.56759/cdob6397; EMA and HMA guiding principles on the use of large language models, Sep 2024.</p>
-  <div class="notes">[32:30] Ninety seconds. This slide is the answer to the five errors. The agent gives speed and a quote for every line. The reviewer gives the four things that the schema cannot hold and the judgement that a guess is not a fact. CIOMS says that the extent of human oversight should match the risk: high-stakes decisions need a human in the loop, and a stand-alone mode needs more evidence than a checked mode. EMA's guiding principles for its own staff say the same in four lines: safe input of data, critical thinking and cross-checking of outputs, continuous learning, and knowing whom to ask. For the clinicians in the room: this is why pharmacovigilance will need them more, not less. The machine writes the first page. They sign it.</div>
+  <div class="notes">[32:30] Ninety seconds. This slide sums up the five improvements. The prototype gives speed and a quote for every line. The reviewer gives the fields that the schema does not hold yet and the judgement that an inference is not a fact. CIOMS says that the extent of human oversight should match the risk: high-stakes decisions need a human in the loop, and a stand-alone mode needs more evidence than a checked mode. EMA's guiding principles for its own staff say the same in four lines: safe input of data, critical thinking and cross-checking of outputs, continuous learning, and knowing whom to ask. For the clinicians in the room: this is why pharmacovigilance will need them more, not less. The machine writes the first page. They sign it.</div>
 </section>
 
 <!-- 25 -->
@@ -610,12 +610,12 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 <section class="slide dark" id="s31" data-section="Questions">
   <div style="margin-top:60px"><div class="kicker">Part 4 · Close</div><h1 style="color:#fff;font-size:72px">Three things to take home.</h1>
   <p class="lead" style="max-width:1250px;font-size:30px;margin-top:8px">1. A language model predicts words. A wrong reference looks exactly like a right one, so check the identifier.</p>
-  <p class="lead" style="max-width:1250px;font-size:30px">2. The agent drafts well and fails on time, interactions, demographics and coding. A reviewer closes each gap.</p>
+  <p class="lead" style="max-width:1250px;font-size:30px">2. The prototype drafts well. Timing, interactions, demographics and coding are the next steps, and a reviewer checks every draft.</p>
   <p class="lead" style="max-width:1250px;font-size:30px">3. The regulators agree: state the context of use, show the evidence, keep a human in the loop, and learn to use AI.</p></div>
   <div style="position:absolute;left:96px;bottom:110px"><h2 style="color:#fff;margin:0">Questions.</h2><div style="color:#94a3b8;font-size:20px">45 to 57 minutes · Sources: dspachos.github.io/ai-in-pharmacovigilance/lecture/</div></div>
   <p class="abbr"><b>AI</b>, artificial intelligence.</p>
   <p class="src" style="color:#64748b">Source: slides 4 to 30; lecture/SOURCES.md in the repository.</p>
-  <div class="notes">[44:30] Thirty seconds for the three lines, then questions from 45:00 to 57:00. Three minutes are spare. If the talk runs late, skip slide 11 and slide 28, and keep slide 19 to 24. Questions to expect: "Which model did you use?" The run used a model behind a LiteLLM endpoint, set by environment variables; the output file does not name it, and the point of the lecture is the schema, not the model. "Would a better model fix this?" It would lower the error rate and not fix the schema: time, interactions and MedDRA are missing fields. "Is patient forum data usable in pharmacovigilance?" As a signal source, with a reviewer, and with the privacy limits on slide 30. "Is my hospital's AI tool high-risk under the AI Act?" Only if it is a medical device, or if it is in a listed area; otherwise the general rules apply. The deck is online; the ledger of every number is lecture/SOURCES.md in the repository. After the three lines, press once more: the last slide stays up during the questions.</div>
+  <div class="notes">[44:30] Thirty seconds for the three lines, then questions from 45:00 to 57:00. Three minutes are spare. If the talk runs late, skip slide 11 and slide 28, and keep slide 19 to 24. Questions to expect: "Which model did you use?" The run used a model behind a LiteLLM endpoint, set by environment variables; the output file does not name it, and the point of the lecture is the schema, not the model. "Would a better model fix this?" It would lower the rate of slips and not add the missing fields: time, interactions and MedDRA are schema changes, not model changes. Say again that the agent is a demonstration prototype from this repository, and that the five improvements are each a small change. "Is patient forum data usable in pharmacovigilance?" As a signal source, with a reviewer, and with the privacy limits on slide 30. "Is my hospital's AI tool high-risk under the AI Act?" Only if it is a medical device, or if it is in a listed area; otherwise the general rules apply. The deck is online; the ledger of every number is lecture/SOURCES.md in the repository. After the three lines, press once more: the last slide stays up during the questions.</div>
 </section>
 
 <!-- 32 -->
@@ -730,7 +730,7 @@ function threadMap(host,posts,cutChar){
   const t0=Date.UTC(2020,0,1),t1=Date.UTC(2026,0,1);function X(t){return L+(t-t0)/(t1-t0)*pw;}
   el('line',{x1:L,x2:W-R,y1:T,y2:T,stroke:'#94a3b8','stroke-width':2},s);
   for(let y=2020;y<=2026;y++){const x=X(Date.UTC(y,0,1));el('line',{x1:x,x2:x,y1:T-6,y2:T+6,stroke:'#94a3b8'},s);txt(s,x,T+30,String(y),'ax',{'text-anchor':'middle'});}
-  legend(s,W-R-600,26,[{name:'Read in full',color:C.teal},{name:'Read in part',color:C.amber},{name:'Never sent to the model',color:C.red}]);
+  legend(s,W-R-600,26,[{name:'Read in full',color:C.teal},{name:'Read in part',color:C.amber},{name:'Not in the input yet',color:C.red}]);
   const groups=[];posts.forEach(function(p,i){const g=groups[groups.length-1];if(g&&p.t-g.last<=13*86400000){g.items.push(i);g.last=p.t;}else{groups.push({items:[i],first:p.t,last:p.t});}});
   groups.forEach(function(g,gi){const up=gi%2===0;g.items.forEach(function(pi,j){const p=posts[pi];const x=X(p.t);
     const col=p.end<=cutChar?C.teal:(p.start<cutChar?C.amber:C.red);
@@ -743,7 +743,7 @@ function threadMap(host,posts,cutChar){
   const cx=X(posts[14].t)+12;
   el('line',{x1:cx,x2:cx,y1:124,y2:T+40,stroke:C.red,'stroke-width':3,'stroke-dasharray':'6 5'},s);
   txt(s,cx-12,96,'8000 characters: the agent stops reading here, inside post 15','lbl',{fill:C.red,'text-anchor':'end','class':'vlabel',style:'transition-delay:2200ms'});
-  txt(s,cx-12,118,'Posts 16, 17 and 18 (November 2025) never reach the model.','cap',{'text-anchor':'end','class':'vlabel',style:'transition-delay:2300ms'});
+  txt(s,cx-12,118,'Posts 16, 17 and 18 (November 2025) are not in the input yet.','cap',{'text-anchor':'end','class':'vlabel',style:'transition-delay:2300ms'});
   txt(s,L,H-8,'Each number is one post: 9 in 2020, 4 in 2021, 1 in 2022, 1 in 2023, 0 in 2024, 3 in 2025.','cap');
 }
 
@@ -751,7 +751,7 @@ function threadMap(host,posts,cutChar){
 function cutBar(host,posts,totalChars,cutChar){
   const W=1400,H=300,s=svgIn(host,W,H);const L=60,R=60,pw=W-L-R;const y=100,bh=76;
   txt(s,L,y-46,'Each block is one post, to scale by its length.','cap');
-  legend(s,L+520,y-58,[{name:'Read in full',color:C.teal},{name:'Read in part',color:C.amber},{name:'Never sent',color:C.red}]);
+  legend(s,L+520,y-58,[{name:'Read in full',color:C.teal},{name:'Read in part',color:C.amber},{name:'Not in input',color:C.red}]);
   posts.forEach(function(p,i){const x=L+p.start/totalChars*pw;const w=Math.max((p.end-p.start)/totalChars*pw,1);
     const fill=p.end<=cutChar?C.teal:(p.start<cutChar?C.amber:C.red);
     el('rect',{x:x,y:y,width:w,height:bh,fill:fill},s);
@@ -761,7 +761,7 @@ function cutBar(host,posts,totalChars,cutChar){
   el('line',{x1:cx,x2:cx,y1:y-30,y2:y+bh+34,stroke:C.red,'stroke-width':3,'stroke-dasharray':'6 5'},s);
   txt(s,cx-12,y+bh+56,'8000 characters, the limit in agent/main.py','lbl',{fill:C.red,'text-anchor':'end'});
   txt(s,L,y+bh+56,'0','ax');txt(s,L+pw,y+bh+56,'9,594 characters in total','ax',{'text-anchor':'end'});
-  txt(s,L,H-10,'Posts 16, 17 and 18 are red because they sit after the cut.','cap');
+  txt(s,L,H-10,'Posts 16, 17 and 18 are red because they sit after the limit.','cap');
 }
 
 /* ---------- build charts: one call per chart container ---------- */

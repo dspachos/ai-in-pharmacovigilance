@@ -23,13 +23,17 @@ to see the speaker notes with a timer. Each note starts with a minute mark such
 as [12:00], so you can check the pace against the plan on slide 2. Press O for
 the overview grid, F for full screen, P to print one slide per page.
 
+The agent in part 3 is a demonstration prototype, version 0. Each of the
+five "Next version" slides names one improvement. The slides and the notes say
+what the next version adds; they do not call the output a failure.
+
 ## Structure
 
 | Part | Slides | Minutes |
 |---|---|---|
 | 1. What a language model is, and why it invents things | 3 to 7 | 7 |
 | 2. AI in pharmacovigilance today | 8 to 12 | 8 |
-| 3. One agent, one thread, 18 posts | 13 to 24 | 16 |
+| 3. One prototype, one thread, 18 posts | 13 to 24 | 16 |
 | 4. Regulation, bias and privacy | 25 to 30 | 9 |
 | Close | 31 | 1 |
 | Repository and questions | 32 | 12 |
