@@ -18,7 +18,10 @@ clinicians.
 
 ## Present
 
-Open the deck in a browser. Press the right arrow or space to move on. Press S
+Open the deck in a browser. Press the right arrow or space to move on, or
+click the two arrow buttons in the bottom bar. A click on a slide does nothing,
+and so does the wheel, so a link or a selection on a slide is safe. Links open
+in a new tab. Press S
 to see the speaker notes with a timer. Each note starts with a minute mark such
 as [12:00], so you can check the pace against the plan on slide 2. Press O for
 the overview grid, F for full screen, P to print one slide per page.
@@ -66,6 +69,9 @@ grep -c -E '\{\{|[{]%' "$DECK"                  # must be 0: GitHub Pages runs J
 "$CH" --headless=new --disable-gpu --no-pdf-header-footer --print-to-pdf=/tmp/deck.pdf --virtual-time-budget=8000 "file://$PWD/$DECK"
 pdfinfo /tmp/deck.pdf | grep Pages                # must be N
 ```
+
+Every DOI, URL and repository file on a slide is a real link (`<a href>`
+with `target="_blank"`), also in the source line.
 
 Every slide that shows an abbreviation carries an `.abbr` line with its
 expansion, also when an earlier slide already defined it. The line sits after
