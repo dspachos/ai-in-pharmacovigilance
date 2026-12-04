@@ -80,6 +80,7 @@ https://dspachos.github.io/ai-in-pharmacovigilance/lecture/
 | 14 | Posts per year: 9 in 2020, 4 in 2021, 1 in 2022, 1 in 2023, 0 in 2024, 3 in 2025 | Same cache file | Counted from the 18 post headers |
 | 14 | Posters 3 and 11, posters 4, 5 and 7, and posters 10 and 12 are the same writers (handles compared, not shown) | Same cache file | Compared |
 | 14 | Post 1 quote | Same cache file | Verbatim, end trimmed |
+| 14 | Live thread re-checked on 2026-12-04: still 18 posts, last posted 2025-11-30, same text as the cache | https://community.patient.info/t/amitriptyline-withdrawal-symptoms/724302.json | 200. `posts_count` 18, `highest_post_number` 18 |
 | 15 | The fetcher sends a browser user agent and parses the page with a readability library | `agent/fetcher.py:101`, `agent/fetcher.py:7` | Repository file |
 | 15 | The cache stores one JSON file per URL, named by the MD5 of the URL, with a 24 hour validity | `agent/cache.py:42`, `agent/fetcher.py:16` | Repository file |
 | 15 | The forward method keeps the first 8000 characters and adds three dots | `agent/main.py:107` | Repository file |
@@ -90,6 +91,7 @@ https://dspachos.github.io/ai-in-pharmacovigilance/lecture/
 | 17 | Six writers never extracted: Posters 2, 4, 6, 16, 17, 18 | `agent/example-ouput.md` compared with the cache file | Compared |
 | 18 | All 8 doses match the text; Person 5 has no dose in the text and "null" in the output; Poster 15's brand name became the active substance | `agent/example-ouput.md` compared with the cache file | Compared |
 | 18 | All 33 events carry an evidence quote; 3 of 8 genders are "unknown" where the text has none | Same comparison | Compared |
+| 18 | Laroxyl, the brand name in post 15, is amitriptyline (Laroxyl 25 mg tablet contains amitriptyline 25 mg) | https://base-donnees-publique.medicaments.gouv.fr/medicament/65892928/extrait | 200 on 2026-12-04. French public medicines database |
 | 19 | Post 1 quote and the Person 1 output | Cache file; `agent/example-ouput.md` | Verbatim |
 | 19 | An ICSR has a specific point of time | https://ich.org/wp-content/uploads/2026/10/ICH_E2DR1_Step4_FinalGuideline_2025_0819.pdf | 200. Section 2.2 |
 | 19 | Abrupt cessation after prolonged administration can cause withdrawal symptoms such as headache, malaise, insomnia and irritability; withdraw gradually over several weeks | https://www.medicines.org.uk/emc/product/10849/smpc | 200. Amitriptyline 10 mg film-coated tablets, sections 4.2 and 4.4, last updated 6 Jun 2025 |
@@ -128,6 +130,7 @@ https://dspachos.github.io/ai-in-pharmacovigilance/lecture/
 | 30 | A US health algorithm used health cost as a proxy for need; the bias "reduces the number of Black patients identified for extra care by more than half" | doi:10.1126/science.aax2342 | Crossref 200. Obermeyer et al., Science 366(6464):447-453, 2019. Quote from the abstract |
 | 30 | A language model can return its training text verbatim | https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting | 200. Carlini et al., USENIX Security 2021 |
 | 30 | EMA: safe input of data and cross-checking of outputs; CIOMS: data privacy principle | See slide 24 and slide 28 rows | 200 |
+| 32 | Repository URL https://github.com/dspachos/ai-in-pharmacovigilance; the QR code encodes the same URL | Same URL | 200 on 2026-12-04. The QR code on the printed page decodes to the URL (checked with zxing-cpp) |
 
 ## Claims I dropped because I could not source them
 
