@@ -63,6 +63,10 @@ grep -c -E '\{\{|[{]%' "$DECK"                  # must be 0: GitHub Pages runs J
 pdfinfo /tmp/deck.pdf | grep Pages                # must be N
 ```
 
+Every slide that shows an abbreviation carries an `.abbr` line with its
+expansion, also when an earlier slide already defined it. The line sits after
+the content and before the source line. Add it to each new slide.
+
 Then look at the printed pages. A slide that spills onto a second page has too
 much content. Add the new number or claim to `lecture/SOURCES.md` with the date
 of the check.
