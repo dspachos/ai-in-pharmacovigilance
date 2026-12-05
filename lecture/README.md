@@ -1,7 +1,7 @@
 # Lecture: AI in Pharmacovigilance
 
-A lecture for the School of Medicine (2026), 60 minutes: 45 minutes of talk,
-12 minutes for questions, 3 minutes spare. The audience is medical students and
+A lecture for the School of Medicine (2026), 60 minutes: 43 minutes of talk,
+14 minutes for questions, 3 minutes spare. The audience is medical students and
 clinicians.
 
 ## Files
@@ -34,18 +34,18 @@ what the next version adds; they do not call the output a failure.
 
 | Part | Slides | Minutes |
 |---|---|---|
-| 1. What a language model is, and why it invents things | 3 to 7 | 7 |
-| 2. AI in pharmacovigilance today | 8 to 12 | 8 |
-| 3. One prototype, one thread, 18 posts | 13 to 24 | 16 |
-| 4. Regulation, bias and privacy | 25 to 30 | 9 |
-| Close | 31 | 1 |
-| Repository and questions | 32 | 12 |
+| 1. What a language model is, and why it invents things | 3 to 6 | 5 |
+| 2. AI in pharmacovigilance today | 7 to 11 | 8 |
+| 3. One prototype, one thread, 18 posts | 12 to 23 | 16 |
+| 4. Regulation, bias and privacy | 24 to 29 | 9 |
+| Close | 30 | 1 |
+| Repository and questions | 31 | 14 |
 
 The deck follows the `lecture-deck` skill in `.agents/skills/lecture-deck/`.
 All diagrams are drawn as SVG by the script in the file. The deck has no raster
 images, so there is no AI-generated image to mark. The writers of the patient
 thread appear as Poster 1 to Poster 18. Their names and handles are not in the
-deck. Slide 32 shows the repository URL with a QR code, drawn as inline SVG. It
+deck. Slide 31 shows the repository URL with a QR code, drawn as inline SVG. It
 was generated offline with `segno` (error level Q) and decodes from the
 printed page.
 
@@ -58,7 +58,7 @@ calls before it. Do not change the engine. After a change, run the checks from
 the skill:
 
 ```sh
-DECK=lecture/index.html; N=32
+DECK=lecture/index.html; N=31
 python3 -c "import re,sys;s=open(sys.argv[1]).read();open('/tmp/deck.js','w').write(re.findall(r'<script>(.*?)</script>',s,re.S)[-1])" "$DECK"
 node --check /tmp/deck.js
 CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"

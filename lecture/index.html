@@ -191,14 +191,14 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 <!-- 2 -->
 <section class="slide" id="s2" data-section="Plan">
   <div class="kicker">Plan</div>
-  <h2>Four parts in 45 minutes. Then 12 minutes for questions.</h2>
+  <h2>Four parts in 43 minutes. Then 14 minutes for questions.</h2>
   <table class="t" style="margin-top:10px">
     <tr><th style="width:70px">Part</th><th>Question</th><th style="width:140px">Minutes</th></tr>
-    <tr><td>1</td><td>What is a language model, and why does it invent things?</td><td class="n">7</td></tr>
+    <tr><td>1</td><td>What is a language model, and why does it invent things?</td><td class="n">5</td></tr>
     <tr><td>2</td><td>Where does AI work in pharmacovigilance today?</td><td class="n">8</td></tr>
     <tr><td>3</td><td>One prototype on one patient thread: what it found and what the next version adds</td><td class="n">16</td></tr>
     <tr><td>4</td><td>Regulation, bias and privacy</td><td class="n">9</td></tr>
-    <tr><td>5</td><td>Questions</td><td class="n">12</td></tr>
+    <tr><td>5</td><td>Questions</td><td class="n">14</td></tr>
     <tr><td></td><td>Spare time</td><td class="n">3</td></tr>
   </table>
   <p class="abbr"><b>AI</b>, artificial intelligence.</p>
@@ -209,7 +209,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
 <!-- 3 -->
 <section class="slide dark" id="s3" data-section="Part 1 · What a language model is">
   <div style="margin-top:150px"><div class="kicker">Part 1</div><h1 style="color:#fff">What a language model is, and why it invents things</h1><p class="lead" style="max-width:1100px">A model that predicts words has no way to tell a true sentence from a false one.</p></div>
-  <p class="src" style="color:#64748b">Source: slides 4 to 7.</p>
+  <p class="src" style="color:#64748b">Source: slides 4 to 6.</p>
   <div class="notes">[02:00] Thirty seconds. No mathematics in this part. The one thing to remember: the model chooses the next word by probability. It does not check a database. Everything else in the part comes from that fact.</div>
 </section>
 
@@ -250,36 +250,20 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </div>
   <p class="abbr"><b>LLM</b>, large language model. <b>GPT</b>, generative pre-trained transformer, a family of language models. <b>ACM</b>, Association for Computing Machinery, the publisher of the journal.</p>
   <p class="src">Source: Huang et al. 2025, <a href="https://doi.org/10.1145/3703155" target="_blank" rel="noopener">doi:10.1145/3703155</a>; Walters and Wilder, Scientific Reports 13, 2023, <a href="https://doi.org/10.1038/s41598-023-41032-5" target="_blank" rel="noopener">doi:10.1038/s41598-023-41032-5</a>.</p>
-  <div class="notes">[05:30] Ninety seconds. Define hallucination in one line: a fluent, confident, false statement. Walters and Wilder asked ChatGPT-3.5 and GPT-4 for short literature reviews on 42 topics. They checked 636 references in 84 generated papers against databases. 55 percent of the GPT-3.5 references did not exist. For GPT-4 it was 18 percent. Among the references that did exist, 43 percent (GPT-3.5) and 24 percent (GPT-4) had a substantive error: wrong authors, wrong year, wrong journal. Say: a better model lowers the rate. It does not remove it. Then: this is not only a research finding. It happened in our own repository.</div>
+  <div class="notes">[05:30] Ninety seconds. Define hallucination in one line: a fluent, confident, false statement. Walters and Wilder asked ChatGPT-3.5 and GPT-4 for short literature reviews on 42 topics. They checked 636 references in 84 generated papers against databases. 55 percent of the GPT-3.5 references did not exist. For GPT-4 it was 18 percent. Among the references that did exist, 43 percent (GPT-3.5) and 24 percent (GPT-4) had a substantive error: wrong authors, wrong year, wrong journal. Say: a better model lowers the rate. It does not remove it. So check each identifier that a model gives you, in a database such as Crossref or PubMed, before you use it.</div>
 </section>
 
+
 <!-- 7 -->
-<section class="slide" id="s7" data-section="Part 1 · What a language model is">
-  <div class="kicker">Part 1 · A live example from this repository</div>
-  <h2>Our own summary cited 13 references. Most of them do not exist.</h2>
-  <div style="display:grid;grid-template-columns:1fr 470px;gap:50px;align-items:center">
-    <div class="chart" id="c-doi" style="height:380px"></div>
-    <div>
-      <p style="font-size:25px;color:#334155">I checked the 8 DOIs with Crossref and the 5 URLs with a request on 3 December 2026.</p>
-      <p style="font-size:25px;color:#334155">One DOI leads to a 2022 study on a liver disease drug. The other leads to a 2024 COVID-19 model. Neither paper is about AI.</p>
-      <p style="font-size:25px;color:#334155">The summary looked right. The format, the author lists and the page numbers were all plausible.</p>
-    </div>
-  </div>
-  <p class="abbr"><b>DOI</b>, digital object identifier, a permanent identifier for a paper. <b>Crossref</b>, the organisation that registers DOIs. <b>URL</b>, uniform resource locator, a web address. <b>HTTP 200</b>, the status code of a successful request. <b>AI</b>, artificial intelligence. <b>COVID-19</b>, coronavirus disease 2019.</p>
-  <p class="src">Source: <a href="https://api.crossref.org/works/" target="_blank" rel="noopener">api.crossref.org/works/</a> for each DOI and an HTTP request for each URL, 3 Dec 2026; <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/ai-in-pharmacovigilance/README.md" target="_blank" rel="noopener">ai-in-pharmacovigilance/README.md</a>; ledger in <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/lecture/SOURCES.md" target="_blank" rel="noopener">lecture/SOURCES.md</a>.</p>
-  <div class="notes">[07:00] Two minutes. This summary is in our repository. It has the usual shape of a review: abstract with performance numbers, sections, a numbered reference list. Every reference has authors, a year, a journal, a volume and pages. None of the 8 DOIs points to the paper named. Six are not registered at all. Two are registered and belong to other papers: 10.1002/cpt.2745 is a 2022 study on a cholecystokinin receptor antagonist in fatty liver disease, and 10.1002/pds.5872 is a 2024 prognostic model for COVID-19 patients. Of the 5 URLs, only the FDA one works. The EMA workplan URL, the CIOMS PDF, the UMC page and the ICH page all fail. The lesson for clinicians: the format tells you nothing. Check the identifier, not the sentence. Every number from that summary is banned from this lecture unless I found it elsewhere.</div>
+<section class="slide dark" id="s7" data-section="Part 2 · AI in pharmacovigilance today">
+  <div style="margin-top:150px"><div class="kicker">Part 2</div><h1 style="color:#fff">AI in pharmacovigilance today</h1><p class="lead" style="max-width:1100px">The work is to turn millions of stories into coded, comparable reports. AI helps with the reading.</p></div>
+  <p class="abbr"><b>AI</b>, artificial intelligence.</p>
+  <p class="src" style="color:#64748b">Source: slides 8 to 11.</p>
+  <div class="notes">[07:30] Thirty seconds. Part 2 gives the vocabulary: report, ICSR, MedDRA, signal, reporting odds ratio. Every fact in this part comes from a regulator, ICH, CIOMS or an openFDA count that I computed today.</div>
 </section>
 
 <!-- 8 -->
-<section class="slide dark" id="s8" data-section="Part 2 · AI in pharmacovigilance today">
-  <div style="margin-top:150px"><div class="kicker">Part 2</div><h1 style="color:#fff">AI in pharmacovigilance today</h1><p class="lead" style="max-width:1100px">The work is to turn millions of stories into coded, comparable reports. AI helps with the reading.</p></div>
-  <p class="abbr"><b>AI</b>, artificial intelligence.</p>
-  <p class="src" style="color:#64748b">Source: slides 9 to 12.</p>
-  <div class="notes">[09:30] Thirty seconds. Part 2 gives the vocabulary: report, ICSR, MedDRA, signal, reporting odds ratio. Every fact in this part comes from a regulator, ICH, CIOMS or an openFDA count that I computed today.</div>
-</section>
-
-<!-- 9 -->
-<section class="slide" id="s9" data-section="Part 2 · AI in pharmacovigilance today">
+<section class="slide" id="s8" data-section="Part 2 · AI in pharmacovigilance today">
   <div class="kicker">Part 2 · AI in pharmacovigilance today</div>
   <h2>Pharmacovigilance runs on reports: 44 million in VigiBase and 21 million in FAERS.</h2>
   <div class="grid3" style="margin-top:14px">
@@ -290,11 +274,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <div class="def bottom"><p><b>VigiBase</b>, the WHO global database, holds the adverse event reports that national authorities send to the Uppsala Monitoring Centre. <b>FAERS</b>, the FDA Adverse Event Reporting System, holds the reports sent to the FDA.</p></div>
   <p class="abbr"><b>AI</b>, artificial intelligence. <b>WHO</b>, World Health Organization. <b>FDA</b>, Food and Drug Administration, the medicines regulator of the United States. <b>UMC</b>, Uppsala Monitoring Centre. <b>API</b>, application programming interface, the way a program asks a database for data.</p>
   <p class="src">Source: <a href="https://who-umc.org/media/dagdu3sx/umc-annualreport2025.pdf" target="_blank" rel="noopener">UMC Annual Report 2025</a>, who-umc.org; <a href="https://api.fda.gov/drug/event.json?limit=1" target="_blank" rel="noopener">openFDA drug/event API</a>, release of 28 Oct 2026, counts pulled 3 Dec 2026.</p>
-  <div class="notes">[10:00] Two minutes. A report is a story, not a table. Most start as free text: an email, a call centre note, a forum post. The scale is the reason AI is in the room. VigiBase passed 60 million reports processed by its system in October 2025, and held 44.3 million analysis-ready reports at the end of 2025. FAERS adds about 1.3 million reports a year, roughly 3,600 a day, and that was true in 2024 as well as 2025. Say to the clinicians in the room: most of these reports come from people like them, or from patients. Say also the limit of spontaneous reporting: a report is not proof of causation, and under-reporting is the rule. Do not quote a number for under-reporting; I found no primary source for one.</div>
+  <div class="notes">[08:00] Two minutes. A report is a story, not a table. Most start as free text: an email, a call centre note, a forum post. The scale is the reason AI is in the room. VigiBase passed 60 million reports processed by its system in October 2025, and held 44.3 million analysis-ready reports at the end of 2025. FAERS adds about 1.3 million reports a year, roughly 3,600 a day, and that was true in 2024 as well as 2025. Say to the clinicians in the room: most of these reports come from people like them, or from patients. Say also the limit of spontaneous reporting: a report is not proof of causation, and under-reporting is the rule. Do not quote a number for under-reporting; I found no primary source for one.</div>
 </section>
 
-<!-- 10 -->
-<section class="slide" id="s10" data-section="Part 2 · AI in pharmacovigilance today">
+<!-- 9 -->
+<section class="slide" id="s9" data-section="Part 2 · AI in pharmacovigilance today">
   <div class="kicker">Part 2 · AI in pharmacovigilance today</div>
   <h2>One report is one story written into fixed fields, and every event gets a MedDRA code.</h2>
   <div class="chart" id="c-icsr" style="height:250px;margin-top:4px"></div>
@@ -302,11 +286,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <div class="def bottom"><p>An <b>ICSR</b>, an individual case safety report, is a description of one adverse event in one patient at a specific point in time. <b>MedDRA</b>, the Medical Dictionary for Regulatory Activities, is the ICH terminology that codes every event, so that databases can compare it.</p></div>
   <p class="abbr"><b>AI</b>, artificial intelligence. <b>ICH</b>, International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use, the body that writes shared medicines guidelines. <b>E2D(R1)</b>, the ICH guideline on definitions and standards for individual case safety reports. <b>E2B(R3)</b>, the ICH standard for the electronic format of a report. <b>LLT</b>, lowest level term, the most specific MedDRA term. <b>FDA</b>, Food and Drug Administration, the medicines regulator of the United States.</p>
   <p class="src">Source: <a href="https://ich.org/wp-content/uploads/2026/10/ICH_E2DR1_Step4_FinalGuideline_2025_0819.pdf" target="_blank" rel="noopener">ICH E2D(R1)</a>, Step 4, 15 Sep 2025; <a href="https://database.ich.org/sites/default/files/ICH_E2B%28R3%29_EWG_IWG_ICSR_Implementation_Guide_%28QA%20integration%29_Step3_2025_0718_Assembly_Approved_0.pdf" target="_blank" rel="noopener">ICH E2B(R3) Implementation Guide v5.03</a>, 2025; <a href="https://www.fda.gov/media/98536/download" target="_blank" rel="noopener">FDA Regional Implementation Guide for E2B(R3)</a>, section 4.2.2 (the Rash example); <a href="https://www.ich.org/page/meddra" target="_blank" rel="noopener">ICH, "MedDRA"</a>.</p>
-  <div class="notes">[12:00] Two minutes. Walk the diagram left to right. Left: a sentence from a patient or a clinician. Middle: the ICSR fields: an identifiable patient, a suspect or interacting drug, at least one reaction, a time. ICH E2D(R1), adopted at Step 4 in September 2025, says in its own words that an ICSR is "a description of an AE/ADR or other observation in an individual patient at a specific point of time". Right: MedDRA. ICH built it in the late 1990s as one shared terminology. E2B(R3), the electronic format for ICSRs, requires a MedDRA code at the Lowest Level Term for reactions, indications, medical history and causes of death. Only one MedDRA version per report. The code on the slide is the example that the FDA prints in its E2B(R3) implementation guide: Rash, LLT 10378444. Remember the four words for part 3: patient, drug, event, time. The agent in part 3 has fields for three of them and none for time.</div>
+  <div class="notes">[10:00] Two minutes. Walk the diagram left to right. Left: a sentence from a patient or a clinician. Middle: the ICSR fields: an identifiable patient, a suspect or interacting drug, at least one reaction, a time. ICH E2D(R1), adopted at Step 4 in September 2025, says in its own words that an ICSR is "a description of an AE/ADR or other observation in an individual patient at a specific point of time". Right: MedDRA. ICH built it in the late 1990s as one shared terminology. E2B(R3), the electronic format for ICSRs, requires a MedDRA code at the Lowest Level Term for reactions, indications, medical history and causes of death. Only one MedDRA version per report. The code on the slide is the example that the FDA prints in its E2B(R3) implementation guide: Rash, LLT 10378444. Remember the four words for part 3: patient, drug, event, time. The agent in part 3 has fields for three of them and none for time.</div>
 </section>
 
-<!-- 11 -->
-<section class="slide" id="s11" data-section="Part 2 · AI in pharmacovigilance today">
+<!-- 10 -->
+<section class="slide" id="s10" data-section="Part 2 · AI in pharmacovigilance today">
   <div class="kicker">Part 2 · AI in pharmacovigilance today</div>
   <h2>Today AI reads case narratives, helps with coding, finds duplicates and ranks signals.</h2>
   <div class="grid32" style="margin-top:10px">
@@ -319,11 +303,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </div>
   <p class="abbr"><b>AI</b>, artificial intelligence. <b>MedDRA</b>, Medical Dictionary for Regulatory Activities. <b>EMA</b>, European Medicines Agency. <b>CIOMS WG XIV</b>, Working Group XIV of the Council for International Organizations of Medical Sciences.</p>
   <p class="src">Source: Schmider et al., Clin Pharmacol Ther 105(4), 2019, <a href="https://doi.org/10.1002/cpt.1255" target="_blank" rel="noopener">doi:10.1002/cpt.1255</a>; <a href="https://www.ema.europa.eu/en/documents/report/2025-ai-observatory-report_en.pdf" target="_blank" rel="noopener">EMA 2025 AI Observatory report, EMA/67888/2026</a>; <a href="https://cioms.ch/artificial-intelligence-inpv/" target="_blank" rel="noopener">CIOMS WG XIV report, 2025</a>.</p>
-  <div class="notes">[13:30] Eighty seconds. The 2019 pilot from a large company is a fair picture of the state of the art: AI extracted data from adverse event source documents and helped judge case validity, and the authors concluded it was feasible. Six years later the picture is wider but not different in kind. EMA's 2025 observatory report says regulators themselves use AI for knowledge mining, personal productivity, process automation and data analysis. The CIOMS report names the same four application areas for industry and vendors: case intake, coding, duplicates and signal management. The last card is the important one for a School of Medicine. CIOMS says that the usefulness of AI in PV requires human decision making. The EMA reflection paper says that the licence holder is responsible for every algorithm in its processes. Do not give the performance numbers from our old summary; they were not sourced.</div>
+  <div class="notes">[11:30] Eighty seconds. The 2019 pilot from a large company is a fair picture of the state of the art: AI extracted data from adverse event source documents and helped judge case validity, and the authors concluded it was feasible. Six years later the picture is wider but not different in kind. EMA's 2025 observatory report says regulators themselves use AI for knowledge mining, personal productivity, process automation and data analysis. The CIOMS report names the same four application areas for industry and vendors: case intake, coding, duplicates and signal management. The last card is the important one for a School of Medicine. CIOMS says that the usefulness of AI in PV requires human decision making. The EMA reflection paper says that the licence holder is responsible for every algorithm in its processes. Do not give the performance numbers from our old summary; they were not sourced.</div>
 </section>
 
-<!-- 12 -->
-<section class="slide" id="s12" data-section="Part 2 · AI in pharmacovigilance today">
+<!-- 11 -->
+<section class="slide" id="s11" data-section="Part 2 · AI in pharmacovigilance today">
   <div class="kicker">Part 2 · AI in pharmacovigilance today</div>
   <h2>A signal is a hypothesis from the data. The reporting odds ratio is one way to rank it.</h2>
   <div style="display:grid;grid-template-columns:1fr 560px;gap:50px;align-items:start">
@@ -341,42 +325,42 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <div class="def bottom"><p>A <b>signal</b> is information that suggests a new causal association between a medicine and an event, and that justifies a check. The <b>ROR</b>, or reporting odds ratio, compares how often an event is reported for one drug with how often it is reported for all other drugs.</p></div>
   <p class="abbr"><b>AI</b>, artificial intelligence. <b>FAERS</b>, FDA Adverse Event Reporting System, the United States database of adverse event reports. <b>API</b>, application programming interface. <b>GVP Module IX</b>, the EMA guideline on good pharmacovigilance practices for signal management. <b>EMA</b>, European Medicines Agency.</p>
   <p class="src">Source: <a href="https://api.fda.gov/drug/event.json?limit=1" target="_blank" rel="noopener">openFDA drug/event API</a>, release of 28 Oct 2026, counts computed 3 Dec 2026; van Puijenbroek et al., Pharmacoepidemiol Drug Saf 11(1), 2002, <a href="https://doi.org/10.1002/pds.668" target="_blank" rel="noopener">doi:10.1002/pds.668</a>; <a href="https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-gvp-module-ix-signal-management-rev-1_en.pdf" target="_blank" rel="noopener">EMA GVP Module IX, Rev 1</a>.</p>
-  <div class="notes">[15:00] Two minutes. Define signal first, in the words of EMA's good pharmacovigilance practice Module IX: information that suggests a new potentially causal association and that justifies verificatory action. A signal is a hypothesis, not a finding. Then the table. The two-by-two table counts reports, not patients. Cell a: reports with amitriptyline and the MedDRA term "drug withdrawal syndrome". Cell b: amitriptyline with any other reaction. Cell c: the term with any other drug. Cell d: everything else. The reporting odds ratio is the odds of the event with the drug divided by the odds of the event with all other drugs. Here it is 0.87 with a confidence interval from 0.70 to 1.09, so no disproportion. Two cautions for the audience. First, one MedDRA term only: withdrawal is also reported as nausea, headache, anxiety and so on, each under its own term. Second, spontaneous reports are confounded by publicity, indication and reporting habits. The next number is for you to hold until part 3: 77 reports in FAERS against 18 posts in one forum thread. The forum is not a counting system. It is an early-warning system.</div>
+  <div class="notes">[13:00] Two minutes. Define signal first, in the words of EMA's good pharmacovigilance practice Module IX: information that suggests a new potentially causal association and that justifies verificatory action. A signal is a hypothesis, not a finding. Then the table. The two-by-two table counts reports, not patients. Cell a: reports with amitriptyline and the MedDRA term "drug withdrawal syndrome". Cell b: amitriptyline with any other reaction. Cell c: the term with any other drug. Cell d: everything else. The reporting odds ratio is the odds of the event with the drug divided by the odds of the event with all other drugs. Here it is 0.87 with a confidence interval from 0.70 to 1.09, so no disproportion. Two cautions for the audience. First, one MedDRA term only: withdrawal is also reported as nausea, headache, anxiety and so on, each under its own term. Second, spontaneous reports are confounded by publicity, indication and reporting habits. The next number is for you to hold until part 3: 77 reports in FAERS against 18 posts in one forum thread. The forum is not a counting system. It is an early-warning system.</div>
+</section>
+
+<!-- 12 -->
+<section class="slide dark" id="s12" data-section="Part 3 · One prototype, one thread">
+  <div style="margin-top:150px"><div class="kicker">Part 3</div><h1 style="color:#fff">One prototype, one thread, 18 posts</h1><p class="lead" style="max-width:1100px">I built a small prototype that reads a patient forum and extracts persons, drugs and events. Here is what it did on a real thread, and what the next version adds.</p></div>
+  <p class="src" style="color:#64748b">Source: slides 13 to 23; <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/main.py" target="_blank" rel="noopener">agent/main.py</a> and <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/example-ouput.md" target="_blank" rel="noopener">agent/example-ouput.md</a> in this repository.</p>
+  <div class="notes">[15:30] Thirty seconds. This part is 16 minutes and uses one thread and one run. The agent is a demonstration prototype, version 0, built for this lecture. The point of the part is what a first prototype already gives and what the next version adds, one improvement per slide. I call the writers Poster 1 to Poster 18. Their names and handles stay out of the lecture, on purpose: that is part of the privacy point in part 4.</div>
 </section>
 
 <!-- 13 -->
-<section class="slide dark" id="s13" data-section="Part 3 · One prototype, one thread">
-  <div style="margin-top:150px"><div class="kicker">Part 3</div><h1 style="color:#fff">One prototype, one thread, 18 posts</h1><p class="lead" style="max-width:1100px">I built a small prototype that reads a patient forum and extracts persons, drugs and events. Here is what it did on a real thread, and what the next version adds.</p></div>
-  <p class="src" style="color:#64748b">Source: slides 14 to 24; <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/main.py" target="_blank" rel="noopener">agent/main.py</a> and <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/example-ouput.md" target="_blank" rel="noopener">agent/example-ouput.md</a> in this repository.</p>
-  <div class="notes">[17:30] Thirty seconds. This part is 16 minutes and uses one thread and one run. The agent is a demonstration prototype, version 0, built for this lecture. The point of the part is what a first prototype already gives and what the next version adds, one improvement per slide. I call the writers Poster 1 to Poster 18. Their names and handles stay out of the lecture, on purpose: that is part of the privacy point in part 4.</div>
-</section>
-
-<!-- 14 -->
-<section class="slide" id="s14" data-section="Part 3 · One prototype, one thread">
+<section class="slide" id="s13" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · The thread</div>
   <h2>The thread runs from January 2020 to November 2025: 18 posts by 14 writers.</h2>
   <div class="chart" id="c-thread" style="height:480px;margin-top:0"></div>
   <p style="font-size:23px;color:#334155;margin-top:2px">Post 1 asks the question of the whole thread: can 10 mg for five weeks cause anxiety, nausea and shakes after stopping? Seven writers answer in the first two days.</p>
   <p class="src">Source: <a href="https://community.patient.info/t/amitriptyline-withdrawal-symptoms/724302" target="_blank" rel="noopener">patient.info community thread "Amitriptyline withdrawal symptoms"</a>, cached in agent/.cache/476f9ca82c91070217ce08452c32ff20.json, fetched 11 Dec 2025.</p>
-  <div class="notes">[18:00] Ninety seconds. Point at the map. Each number is one post. The first seven posts came within two days in January 2020. Then the thread woke up in April 2021, October 2022 and April 2023, and again in November 2025. Fourteen people wrote the 18 posts: posters 3 and 11 are the same person, posters 4, 5 and 7 are one person, and posters 10 and 12 are one person. All of them describe symptoms that started after a dose reduction or after stopping amitriptyline, a tricyclic antidepressant that doctors prescribe at 10 mg for pain, migraine and sleep. The question is the same every time: can such a small dose do this? The red line is for slide 23. Do not read any name from the thread.</div>
+  <div class="notes">[16:00] Ninety seconds. Point at the map. Each number is one post. The first seven posts came within two days in January 2020. Then the thread woke up in April 2021, October 2022 and April 2023, and again in November 2025. Fourteen people wrote the 18 posts: posters 3 and 11 are the same person, posters 4, 5 and 7 are one person, and posters 10 and 12 are one person. All of them describe symptoms that started after a dose reduction or after stopping amitriptyline, a tricyclic antidepressant that doctors prescribe at 10 mg for pain, migraine and sleep. The question is the same every time: can such a small dose do this? The red line is for slide 22. Do not read any name from the thread.</div>
 </section>
 
-<!-- 15 -->
-<section class="slide" id="s15" data-section="Part 3 · One prototype, one thread">
+<!-- 14 -->
+<section class="slide" id="s14" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · How the agent works</div>
   <h2>The prototype fetches the page, keeps a cached copy, cuts the text at 8000 characters, and then asks the model.</h2>
   <div class="chart" id="c-pipe" style="height:260px;margin-top:8px"></div>
   <div class="grid2" style="margin-top:18px">
     <p style="font-size:23px;color:#334155">The fetcher reads the page as a browser would and keeps only the readable text. The cache stores one JSON file per URL, named by the MD5 of the URL, for 24 hours.</p>
-    <p style="font-size:23px;color:#334155">The model call uses DSPy with a ChainOfThought module. Temperature is 0, so the same input gives nearly the same output. The amber box is the 8000-character limit. Slide 23 shows its effect and the fix.</p>
+    <p style="font-size:23px;color:#334155">The model call uses DSPy with a ChainOfThought module. Temperature is 0, so the same input gives nearly the same output. The amber box is the 8000-character limit. Slide 22 shows its effect and the fix.</p>
   </div>
   <p class="abbr"><b>JSON</b>, JavaScript Object Notation, a text format for structured data. <b>URL</b>, uniform resource locator, a web address. <b>MD5</b>, a hash function that turns a text into a short fingerprint. <b>DSPy</b>, a programming framework for language models.</p>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/main.py" target="_blank" rel="noopener">agent/main.py</a>, <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/fetcher.py" target="_blank" rel="noopener">agent/fetcher.py</a>, <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/cache.py" target="_blank" rel="noopener">agent/cache.py</a>, <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/pyproject.toml" target="_blank" rel="noopener">agent/pyproject.toml</a>, this repository.</p>
-  <div class="notes">[19:30] Eighty seconds. Six boxes. One: a list of URLs. Two: the fetcher sends a browser user agent and parses the HTML with a readability library, so only the article text remains. Three: the cache. The URL becomes an MD5 hash, and the file agent/.cache/476f9ca8...json holds the thread. That file is the raw material for the rest of the lecture. Four: the forward method cuts the text at 8000 characters and adds three dots. Five: the model, through the DSPy library, with a ChainOfThought module. Six: a JSON object. The cut in the amber box exists because the model has a limit on input length. I come back to it on slide 23, where it is the fifth improvement.</div>
+  <div class="notes">[17:30] Eighty seconds. Six boxes. One: a list of URLs. Two: the fetcher sends a browser user agent and parses the HTML with a readability library, so only the article text remains. Three: the cache. The URL becomes an MD5 hash, and the file agent/.cache/476f9ca8...json holds the thread. That file is the raw material for the rest of the lecture. Four: the forward method cuts the text at 8000 characters and adds three dots. Five: the model, through the DSPy library, with a ChainOfThought module. Six: a JSON object. The cut in the amber box exists because the model has a limit on input length. I come back to it on slide 22, where it is the fifth improvement.</div>
 </section>
 
-<!-- 16 -->
-<section class="slide" id="s16" data-section="Part 3 · One prototype, one thread">
+<!-- 15 -->
+<section class="slide" id="s15" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · The question the agent asks</div>
   <h2>The model gets one instruction: for each person, give an age group, a gender, the drugs, the events and a confidence.</h2>
   <div style="display:grid;grid-template-columns:1fr 520px;gap:44px;align-items:start">
@@ -396,11 +380,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </div>
   <p class="abbr"><b>JSON</b>, JavaScript Object Notation, a text format for structured data. <b>MedDRA</b>, Medical Dictionary for Regulatory Activities. <b>DSPy</b>, a programming framework for language models.</p>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/main.py" target="_blank" rel="noopener">agent/main.py</a>, the DSPy signature DemographicMedicationAndAdverseEventsPrediction and the ChainOfThought module.</p>
-  <div class="notes">[21:00] Ninety seconds. Read the schema slowly. Age group in six bands. Gender in three values, one of them "unknown". Medications with a name and a dosage. Adverse events with a related medication. A confidence. And an evidence field: the words from the post that support the answer. The evidence field is the best part of the design, because it lets a reviewer check each line against the text in seconds. Now the amber tags. They name the fields that the next version adds: the time of the event, so that the output can say "after stopping"; an interaction between two drugs; a MedDRA term. The next five slides take them one by one. Temperature 0: the output is stable. Stability is good for a demonstration. It says nothing about correctness, which is why a reviewer checks the draft.</div>
+  <div class="notes">[19:00] Ninety seconds. Read the schema slowly. Age group in six bands. Gender in three values, one of them "unknown". Medications with a name and a dosage. Adverse events with a related medication. A confidence. And an evidence field: the words from the post that support the answer. The evidence field is the best part of the design, because it lets a reviewer check each line against the text in seconds. Now the amber tags. They name the fields that the next version adds: the time of the event, so that the output can say "after stopping"; an interaction between two drugs; a MedDRA term. The next five slides take them one by one. Temperature 0: the output is stable. Stability is good for a demonstration. It says nothing about correctness, which is why a reviewer checks the draft.</div>
 </section>
 
-<!-- 17 -->
-<section class="slide" id="s17" data-section="Part 3 · One prototype, one thread">
+<!-- 16 -->
+<section class="slide" id="s16" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · The output</div>
   <h2>It returned 8 persons with 33 events. 14 people wrote in the thread.</h2>
   <div style="display:grid;grid-template-columns:1fr 420px;gap:44px;align-items:start">
@@ -421,11 +405,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
     </div>
   </div>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/example-ouput.md" target="_blank" rel="noopener">agent/example-ouput.md</a>, the output of the run; the thread in agent/.cache.</p>
-  <div class="notes">[22:30] Ninety seconds. This is the real output, in the file example-ouput.md. Eight persons, 33 events in total. The poster column is my own match between the output and the thread; the agent does not give it, but the evidence field makes the match easy. Six writers are not in the output yet. Posters 2, 4 and 6 wrote short answers, a few words each; a second pass over short posts would pick them up. Posters 16, 17 and 18 wrote in November 2025, after the 8000-character cut; slide 23 shows the one-line fix. Five of the eight persons carry the confidence "high". Hold that fact for the next five slides: a confidence score is a self-rating, so a reviewer checks every line.</div>
+  <div class="notes">[20:30] Ninety seconds. This is the real output, in the file example-ouput.md. Eight persons, 33 events in total. The poster column is my own match between the output and the thread; the agent does not give it, but the evidence field makes the match easy. Six writers are not in the output yet. Posters 2, 4 and 6 wrote short answers, a few words each; a second pass over short posts would pick them up. Posters 16, 17 and 18 wrote in November 2025, after the 8000-character cut; slide 22 shows the one-line fix. Five of the eight persons carry the confidence "high". Hold that fact for the next five slides: a confidence score is a self-rating, so a reviewer checks every line.</div>
 </section>
 
-<!-- 18 -->
-<section class="slide" id="s18" data-section="Part 3 · One prototype, one thread">
+<!-- 17 -->
+<section class="slide" id="s17" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · What went well</div>
   <h2>The drug, the dose and the quoted symptoms are right for all 8 persons.</h2>
   <div class="grid3" style="margin-top:12px">
@@ -435,11 +419,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </div>
   <p style="font-size:24px;color:#334155;margin-top:26px">This is the level of a careful first draft. The next five slides show what the next version adds, one field at a time.</p>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/example-ouput.md" target="_blank" rel="noopener">agent/example-ouput.md</a> compared by hand with the thread text in agent/.cache.</p>
-  <div class="notes">[24:00] Sixty seconds. Give the tool its due. The doses are right in all eight persons, and the model wrote "null" for Person 5, where the post gives no dose. The brand name in Poster 15 became "amitriptyline". Every event comes with the sentence that supports it, and the three "unknown" genders are correct. If I had to read 18 posts and write a summary in two minutes, this is a good start, and that is the job of version 0: a draft with quotes. What the next version adds is not in the nouns. It is in the schema: time, interactions, MedDRA, and a clear mark for what the text says and what the model infers.</div>
+  <div class="notes">[22:00] Sixty seconds. Give the tool its due. The doses are right in all eight persons, and the model wrote "null" for Person 5, where the post gives no dose. The brand name in Poster 15 became "amitriptyline". Every event comes with the sentence that supports it, and the three "unknown" genders are correct. If I had to read 18 posts and write a summary in two minutes, this is a good start, and that is the job of version 0: a draft with quotes. What the next version adds is not in the nouns. It is in the schema: time, interactions, MedDRA, and a clear mark for what the text says and what the model infers.</div>
 </section>
 
-<!-- 19 -->
-<section class="slide" id="s19" data-section="Part 3 · One prototype, one thread">
+<!-- 18 -->
+<section class="slide" id="s18" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · Next version · 1 · Timing</div>
   <h2>The prototype keeps the symptoms and not the timing, so withdrawal comes out as "adverse events".</h2>
   <div class="grid2" style="margin-top:6px">
@@ -449,11 +433,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <p style="font-size:24px;color:#334155;margin-top:20px">All 33 events are symptoms that started after a dose drop or after stopping. The next version adds a time field, so that the output can say "after stopping". The label on the SmPC agrees: abrupt cessation can cause withdrawal symptoms.</p>
   <p class="abbr"><b>SmPC</b>, summary of product characteristics, the product information of a medicine. <b>ICH</b>, International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. <b>E2D(R1)</b>, the ICH guideline on definitions and standards for individual case safety reports.</p>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/example-ouput.md" target="_blank" rel="noopener">agent/example-ouput.md</a>; <a href="https://ich.org/wp-content/uploads/2026/10/ICH_E2DR1_Step4_FinalGuideline_2025_0819.pdf" target="_blank" rel="noopener">ICH E2D(R1)</a>, 2025, section 2.2 (a report has a point in time); <a href="https://www.medicines.org.uk/emc/product/10849/smpc" target="_blank" rel="noopener">emc SmPC, Amitriptyline 10 mg film-coated tablets</a>, section 4.4, updated 6 Jun 2025.</p>
-  <div class="notes">[25:00] Ninety seconds. Read the quote. The person says it in plain words: the feelings came after the dose came down. The prototype keeps the three symptoms and does not keep the one fact that gives them meaning, because the schema has only "event" and "related_medication". Every event in the output has this shape. A pharmacovigilance reviewer would code these as withdrawal symptoms with a time after the last dose, and the product information supports that: the UK SmPC for amitriptyline says that abrupt cessation after prolonged use can cause withdrawal symptoms such as headache, malaise, insomnia and irritability, and that the drug should be withdrawn gradually over several weeks. The improvement is small and clear: one field for the time of the event and one for "after stopping". Why it matters: an adverse reaction on treatment and a withdrawal symptom after treatment are different safety questions, with different signals and different label text. One sentence for the clinicians: a forum about withdrawal is a signal about stopping, not only about the drug.</div>
+  <div class="notes">[23:00] Ninety seconds. Read the quote. The person says it in plain words: the feelings came after the dose came down. The prototype keeps the three symptoms and does not keep the one fact that gives them meaning, because the schema has only "event" and "related_medication". Every event in the output has this shape. A pharmacovigilance reviewer would code these as withdrawal symptoms with a time after the last dose, and the product information supports that: the UK SmPC for amitriptyline says that abrupt cessation after prolonged use can cause withdrawal symptoms such as headache, malaise, insomnia and irritability, and that the drug should be withdrawn gradually over several weeks. The improvement is small and clear: one field for the time of the event and one for "after stopping". Why it matters: an adverse reaction on treatment and a withdrawal symptom after treatment are different safety questions, with different signals and different label text. One sentence for the clinicians: a forum about withdrawal is a signal about stopping, not only about the drug.</div>
 </section>
 
-<!-- 20 -->
-<section class="slide" id="s20" data-section="Part 3 · One prototype, one thread">
+<!-- 19 -->
+<section class="slide" id="s19" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · Next version · 2 · Interactions</div>
   <h2>The one drug interaction in the thread is in the text, and not in the output yet.</h2>
   <div class="grid2" style="margin-top:6px">
@@ -463,11 +447,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <p style="font-size:24px;color:#334155;margin-top:20px">The blood thinner is in the evidence text and not in the medications list. ICH E2D asks for at least one suspect or interacting drug in every report, so an "interacting drug" field is the next addition. The interaction was the reason this patient stopped.</p>
   <p class="abbr"><b>ICH</b>, International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. <b>E2D(R1)</b>, the ICH guideline on definitions and standards for individual case safety reports.</p>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/example-ouput.md" target="_blank" rel="noopener">agent/example-ouput.md</a>, Person 2; <a href="https://ich.org/wp-content/uploads/2026/10/ICH_E2DR1_Step4_FinalGuideline_2025_0819.pdf" target="_blank" rel="noopener">ICH E2D(R1)</a>, 2025, section 2.2.</p>
-  <div class="notes">[26:30] Ninety seconds. This is the most clinical sentence in the thread. A patient on amitriptyline for eight years starts an anticoagulant, is told about an interaction, stops the antidepressant at once, and gets severe symptoms. The prototype copied the sentence into its evidence field and then listed one drug. ICH E2D names "at least one suspect or interacting medicinal product" as a minimum for a valid report, and the interacting drug is the field to add. The same pattern repeats: Poster 5 names a second tricyclic, imipramine, Poster 9 names melatonin, and Poster 15 names two other antidepressants. None of them is in the output. Cause: the instruction says "medications the person takes", and the model reads "blood thinners" as a reason, not as a drug. The next version asks for interacting drugs by name. The "high" confidence covers the eight symptoms, not the missing drug. That is a good reminder that a confidence score covers only what the schema asks for.</div>
+  <div class="notes">[24:30] Ninety seconds. This is the most clinical sentence in the thread. A patient on amitriptyline for eight years starts an anticoagulant, is told about an interaction, stops the antidepressant at once, and gets severe symptoms. The prototype copied the sentence into its evidence field and then listed one drug. ICH E2D names "at least one suspect or interacting medicinal product" as a minimum for a valid report, and the interacting drug is the field to add. The same pattern repeats: Poster 5 names a second tricyclic, imipramine, Poster 9 names melatonin, and Poster 15 names two other antidepressants. None of them is in the output. Cause: the instruction says "medications the person takes", and the model reads "blood thinners" as a reason, not as a drug. The next version asks for interacting drugs by name. The "high" confidence covers the eight symptoms, not the missing drug. That is a good reminder that a confidence score covers only what the schema asks for.</div>
 </section>
 
-<!-- 21 -->
-<section class="slide" id="s21" data-section="Part 3 · One prototype, one thread">
+<!-- 20 -->
+<section class="slide" id="s20" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · Next version · 3 · Demographics</div>
   <h2>The prototype infers a gender the text does not state, and the age band does not match the ages the text states.</h2>
   <table class="t sm" style="margin-top:2px">
@@ -483,11 +467,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </table>
   <p style="font-size:24px;color:#334155;margin-top:16px">The text states a gender once and an age twice. The prototype fills a gender five times. Four of the five are inferences from how other writers addressed the poster. The next version marks an inference as an inference and defaults to "unknown".</p>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/example-ouput.md" target="_blank" rel="noopener">agent/example-ouput.md</a> compared by hand with the thread text in agent/.cache.</p>
-  <div class="notes">[28:00] Ninety seconds. Count with the audience. Gender: the thread states it one time, in Poster 15. The output states it five times. Four are inferences. The model took the gender from the first name that other posters used when they replied. That is reasonable for a summary, and it is not data for a database. Age: the text gives an age twice. Poster 8 was 28 at the first episode and is older now. Poster 15 says "I am a 27 year old male". The output puts both in the 18 to 25 band, which does not match either age. Person 8 has the band off and the confidence "high". The other six age groups have no age in the text at all. Why it matters: demographics drive subgroup analyses, and a database filled with inferred genders will show a false difference between men and women. The fix is in the instruction: "unknown" when the text does not state it, and a separate field for what the model infers. The vocabulary already has "unknown". The next version uses it as the default.</div>
+  <div class="notes">[26:00] Ninety seconds. Count with the audience. Gender: the thread states it one time, in Poster 15. The output states it five times. Four are inferences. The model took the gender from the first name that other posters used when they replied. That is reasonable for a summary, and it is not data for a database. Age: the text gives an age twice. Poster 8 was 28 at the first episode and is older now. Poster 15 says "I am a 27 year old male". The output puts both in the 18 to 25 band, which does not match either age. Person 8 has the band off and the confidence "high". The other six age groups have no age in the text at all. Why it matters: demographics drive subgroup analyses, and a database filled with inferred genders will show a false difference between men and women. The fix is in the instruction: "unknown" when the text does not state it, and a separate field for what the model infers. The vocabulary already has "unknown". The next version uses it as the default.</div>
 </section>
 
-<!-- 22 -->
-<section class="slide" id="s22" data-section="Part 3 · One prototype, one thread">
+<!-- 21 -->
+<section class="slide" id="s21" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · Next version · 4 · Coding</div>
   <h2>The events are free text. A MedDRA coding step is the next addition, before a safety database can use them.</h2>
   <div class="grid2" style="margin-top:6px">
@@ -497,21 +481,21 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <p style="font-size:24px;color:#334155;margin-top:20px">Patient language is the value of the source. "Brain zaps" is a good description and not a term. The next version suggests MedDRA terms, and a trained coder confirms them.</p>
   <p class="abbr"><b>MedDRA</b>, Medical Dictionary for Regulatory Activities. <b>GI</b>, gastrointestinal, as the agent wrote it from the post. <b>ICH</b>, International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. <b>E2B(R3)</b>, the ICH standard for the electronic format of a report.</p>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/example-ouput.md" target="_blank" rel="noopener">agent/example-ouput.md</a>; <a href="https://database.ich.org/sites/default/files/ICH_E2B%28R3%29_EWG_IWG_ICSR_Implementation_Guide_%28QA%20integration%29_Step3_2025_0718_Assembly_Approved_0.pdf" target="_blank" rel="noopener">ICH E2B(R3) Implementation Guide v5.03</a>, 18 Jul 2025, section 3.2.1.2 and element E.i.2.1.</p>
-  <div class="notes">[29:30] Eighty seconds. Read two or three terms. "Shakes" could be tremor. "Brain zaps" is a patient word for an electric shock sensation. "GI issues" is a sentence, not a diagnosis. None of these strings can be counted with the FAERS terms from slide 12, because the database compares codes, not words. E2B(R3) asks for the reported term and a MedDRA code at the Lowest Level Term, with the MedDRA version, and one version per report. The prototype has no MedDRA dictionary and no instruction to code, so this is the next addition: a coding step that suggests a term for each event. A coder does this in a few minutes per case, and the suggestion saves most of that time. A suggestion is a draft, and the E2B record needs a person who chose the code.</div>
+  <div class="notes">[27:30] Eighty seconds. Read two or three terms. "Shakes" could be tremor. "Brain zaps" is a patient word for an electric shock sensation. "GI issues" is a sentence, not a diagnosis. None of these strings can be counted with the FAERS terms from slide 11, because the database compares codes, not words. E2B(R3) asks for the reported term and a MedDRA code at the Lowest Level Term, with the MedDRA version, and one version per report. The prototype has no MedDRA dictionary and no instruction to code, so this is the next addition: a coding step that suggests a term for each event. A coder does this in a few minutes per case, and the suggestion saves most of that time. A suggestion is a draft, and the E2B record needs a person who chose the code.</div>
 </section>
 
-<!-- 23 -->
-<section class="slide" id="s23" data-section="Part 3 · One prototype, one thread">
+<!-- 22 -->
+<section class="slide" id="s22" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · Next version · 5 · Input length</div>
   <h2>The prototype reads the first 8000 characters. The thread has 9594, so posts 16 to 18 are not in the input yet.</h2>
   <div class="chart" id="c-cut" style="height:300px;margin-top:0"></div>
   <p style="font-size:23px;color:#334155;margin-top:2px">The cut falls inside post 15, before the sentence where Poster 15 names two other antidepressants. The prototype saw 11 of the 14 writers and extracted 8. Raising the limit is a one-line change.</p>
   <p class="src">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/agent/main.py" target="_blank" rel="noopener">agent/main.py</a>, line "content = content[:8000] + '...'"; the thread in agent/.cache, 9594 characters of content.</p>
-  <div class="notes">[31:00] Ninety seconds. The code has one line for this: if the text is longer than 8000 characters, keep the first 8000 and add three dots. The thread is 9594 characters. The bar shows every post to scale. Teal posts went to the model in full. Post 15 went in part, and the part that was cut names escitalopram and sertraline and describes the doctors who found nothing. Posts 16, 17 and 18, all from November 2025, are not in the input. This is not a limit of the model. It is one line in my code, and the next version changes it: a higher limit, or the thread in two parts. The output does not say that something was cut, and the next version should say it. The lesson for any AI tool in pharmacovigilance stays: ask what the tool did not read, and whether it tells you.</div>
+  <div class="notes">[29:00] Ninety seconds. The code has one line for this: if the text is longer than 8000 characters, keep the first 8000 and add three dots. The thread is 9594 characters. The bar shows every post to scale. Teal posts went to the model in full. Post 15 went in part, and the part that was cut names escitalopram and sertraline and describes the doctors who found nothing. Posts 16, 17 and 18, all from November 2025, are not in the input. This is not a limit of the model. It is one line in my code, and the next version changes it: a higher limit, or the thread in two parts. The output does not say that something was cut, and the next version should say it. The lesson for any AI tool in pharmacovigilance stays: ask what the tool did not read, and whether it tells you.</div>
 </section>
 
-<!-- 24 -->
-<section class="slide" id="s24" data-section="Part 3 · One prototype, one thread">
+<!-- 23 -->
+<section class="slide" id="s23" data-section="Part 3 · One prototype, one thread">
   <div class="kicker">Part 3 · Why a human stays in the loop</div>
   <h2>The prototype drafts. A trained reviewer decides.</h2>
   <div class="grid3" style="margin-top:12px">
@@ -522,18 +506,18 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <p style="font-size:24px;color:#334155;margin-top:26px">CIOMS separates "human-in-the-loop", where the decision comes from the human and the machine together, from "human-on-the-loop", where the machine decides and a human checks. A forum summary is the first kind.</p>
   <p class="abbr"><b>MedDRA</b>, Medical Dictionary for Regulatory Activities. <b>CIOMS WG XIV</b>, Working Group XIV of the Council for International Organizations of Medical Sciences. <b>EMA</b>, European Medicines Agency. <b>HMA</b>, Heads of Medicines Agencies, the network of the national regulators in Europe.</p>
   <p class="src">Source: <a href="https://cioms.ch/artificial-intelligence-inpv/" target="_blank" rel="noopener">CIOMS Working Group XIV report</a>, Geneva 2025, <a href="https://doi.org/10.56759/cdob6397" target="_blank" rel="noopener">doi:10.56759/cdob6397</a>; <a href="https://www.ema.europa.eu/en/documents/other/guiding-principles-use-large-language-models-regulatory-science-medicines-regulatory-activities_en.pdf" target="_blank" rel="noopener">EMA and HMA guiding principles on the use of large language models</a>, Sep 2024.</p>
-  <div class="notes">[32:30] Ninety seconds. This slide sums up the five improvements. The prototype gives speed and a quote for every line. The reviewer gives the fields that the schema does not hold yet and the judgement that an inference is not a fact. CIOMS says that the extent of human oversight should match the risk: high-stakes decisions need a human in the loop, and a stand-alone mode needs more evidence than a checked mode. EMA's guiding principles for its own staff say the same in four lines: safe input of data, critical thinking and cross-checking of outputs, continuous learning, and knowing whom to ask. For the clinicians in the room: this is why pharmacovigilance will need them more, not less. The machine writes the first page. They sign it.</div>
+  <div class="notes">[30:30] Ninety seconds. This slide sums up the five improvements. The prototype gives speed and a quote for every line. The reviewer gives the fields that the schema does not hold yet and the judgement that an inference is not a fact. CIOMS says that the extent of human oversight should match the risk: high-stakes decisions need a human in the loop, and a stand-alone mode needs more evidence than a checked mode. EMA's guiding principles for its own staff say the same in four lines: safe input of data, critical thinking and cross-checking of outputs, continuous learning, and knowing whom to ask. For the clinicians in the room: this is why pharmacovigilance will need them more, not less. The machine writes the first page. They sign it.</div>
+</section>
+
+<!-- 24 -->
+<section class="slide dark" id="s24" data-section="Part 4 · Regulation, bias and privacy">
+  <div style="margin-top:150px"><div class="kicker">Part 4</div><h1 style="color:#fff">Regulation, bias and privacy</h1><p class="lead" style="max-width:1100px">The rules are young. They are principles first, and the 2025 drafts have moved since they appeared.</p></div>
+  <p class="src" style="color:#64748b">Source: slides 25 to 29.</p>
+  <div class="notes">[32:00] Thirty seconds. In this part, every date was checked today, 3 December 2026. Two items from 2025 changed: the EU moved its high-risk rules, and the EMA workplan has a successor.</div>
 </section>
 
 <!-- 25 -->
-<section class="slide dark" id="s25" data-section="Part 4 · Regulation, bias and privacy">
-  <div style="margin-top:150px"><div class="kicker">Part 4</div><h1 style="color:#fff">Regulation, bias and privacy</h1><p class="lead" style="max-width:1100px">The rules are young. They are principles first, and the 2025 drafts have moved since they appeared.</p></div>
-  <p class="src" style="color:#64748b">Source: slides 26 to 30.</p>
-  <div class="notes">[34:00] Thirty seconds. In this part, every date was checked today, 3 December 2026. Two items from 2025 changed: the EU moved its high-risk rules, and the EMA workplan has a successor.</div>
-</section>
-
-<!-- 26 -->
-<section class="slide" id="s26" data-section="Part 4 · Regulation, bias and privacy">
+<section class="slide" id="s25" data-section="Part 4 · Regulation, bias and privacy">
   <div class="kicker">Part 4 · Europe</div>
   <h2>Europe has a workplan, a reflection paper and joint principles. Its pharmacovigilance guidance is still a plan for 2027.</h2>
   <div class="tl tight" style="margin-top:4px">
@@ -545,11 +529,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </div>
   <p class="abbr"><b>AI</b>, artificial intelligence. <b>EMA</b>, European Medicines Agency. <b>FDA</b>, Food and Drug Administration, the medicines regulator of the United States. <b>Q&A</b>, questions and answers, a guidance format. <b>CHMP</b>, the EMA committee for human medicines. <b>CVMP</b>, the EMA committee for veterinary medicines. <b>HMA</b>, Heads of Medicines Agencies, the network of the national regulators in Europe.</p>
   <p class="src">Source: <a href="https://www.ema.europa.eu/en/news/artificial-intelligence-workplan-guide-use-ai-medicines-regulation" target="_blank" rel="noopener">EMA news, 18 Dec 2023</a>; <a href="https://www.ema.europa.eu/en/documents/scientific-guideline/reflection-paper-use-artificial-intelligence-ai-medicinal-product-lifecycle_en.pdf" target="_blank" rel="noopener">EMA/CHMP/CVMP/83833/2023</a>; <a href="https://www.ema.europa.eu/en/news/ema-fda-set-common-principles-ai-medicine-development-0" target="_blank" rel="noopener">EMA news, 14 Jan 2026</a>; <a href="https://www.ema.europa.eu/en/documents/report/2025-ai-observatory-report_en.pdf" target="_blank" rel="noopener">EMA/67888/2026</a>; <a href="https://www.ema.europa.eu/en/documents/other/summary-notes-hma-ema-group-focused-ai-industry-stakeholders_en.pdf" target="_blank" rel="noopener">HMA-EMA AI group notes, 2 Jun 2026</a>.</p>
-  <div class="notes">[34:30] Two minutes. Start with the workplan. EMA and the heads of the medicines agencies adopted the AI workplan 2024 to 2028 in December 2023. It has four dimensions: guidance and product support, tools and technology, collaboration and training, and experimentation. It was the first plan of its kind and it says the network will update it regularly, which it did: the Network Data Steering Group workplan for 2026 to 2028 now carries the work, and the 2025 AI Observatory report, published in June 2026, reports on progress. The reflection paper from September 2024 is the document for industry: a risk-based approach over the whole lifecycle of a medicine, with more scrutiny when patient risk or regulatory impact is high. January 2026 brought the joint EMA and FDA principles, ten of them, which I show on the next slide in the FDA context. The last row is the status that matters for this audience: the EMA pharmacovigilance guidance is being written as a Q&A, a stakeholder survey ran in May 2026, and the public consultation is planned for spring 2027. Our old summary said the workplan "mandates" validation and monitoring. It does not. It is a plan of work, not a rule.</div>
+  <div class="notes">[32:30] Two minutes. Start with the workplan. EMA and the heads of the medicines agencies adopted the AI workplan 2024 to 2028 in December 2023. It has four dimensions: guidance and product support, tools and technology, collaboration and training, and experimentation. It was the first plan of its kind and it says the network will update it regularly, which it did: the Network Data Steering Group workplan for 2026 to 2028 now carries the work, and the 2025 AI Observatory report, published in June 2026, reports on progress. The reflection paper from September 2024 is the document for industry: a risk-based approach over the whole lifecycle of a medicine, with more scrutiny when patient risk or regulatory impact is high. January 2026 brought the joint EMA and FDA principles, ten of them, which I show on the next slide in the FDA context. The last row is the status that matters for this audience: the EMA pharmacovigilance guidance is being written as a Q&A, a stakeholder survey ran in May 2026, and the public consultation is planned for spring 2027. Our old summary said the workplan "mandates" validation and monitoring. It does not. It is a plan of work, not a rule.</div>
 </section>
 
-<!-- 27 -->
-<section class="slide" id="s27" data-section="Part 4 · Regulation, bias and privacy">
+<!-- 26 -->
+<section class="slide" id="s26" data-section="Part 4 · Regulation, bias and privacy">
   <div class="kicker">Part 4 · United States</div>
   <h2>The FDA's January 2025 AI guidance sets a risk-based credibility test. In December 2026 it is still a draft.</h2>
   <div class="grid3" style="margin-top:12px">
@@ -560,11 +544,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <p style="font-size:24px;color:#334155;margin-top:26px">The scope covers the nonclinical, clinical, postmarketing and manufacturing phases. Pharmacovigilance is inside "postmarketing". The ten joint principles with EMA arrived in January 2026.</p>
   <p class="abbr"><b>FDA</b>, Food and Drug Administration, the medicines regulator of the United States. <b>AI</b>, artificial intelligence. <b>EMA</b>, European Medicines Agency.</p>
   <p class="src">Source: <a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological" target="_blank" rel="noopener">FDA draft guidance "Considerations for the Use of Artificial Intelligence to Support Regulatory Decision-Making for Drug and Biological Products"</a>, Jan 2025, docket FDA-2024-D-4689, <a href="https://www.fda.gov/media/184512/download" target="_blank" rel="noopener">fda.gov/media/184512</a>, page checked 3 Dec 2026.</p>
-  <div class="notes">[36:30] Two minutes. The FDA draft guidance of January 2025 proposes one idea: a risk-based credibility assessment framework. Two words carry it. Context of use: the role and the scope of the model for a specific question, for example "extract adverse events from call notes to prepare a case". Credibility: trust in the model's performance for that context, built from evidence. The more the output influences a decision about safety or efficacy, the more evidence the sponsor needs. The guidance names the phases of the lifecycle, and postmarketing, which is where pharmacovigilance lives, is in scope. Status today: still a draft. The FDA page says "Draft Level 1 Guidance, not for implementation", and the comment period closed in April 2025. Our old summary said the guidance makes human oversight mandatory in ICSR processing. It says no such thing. In January 2026 the FDA and EMA published ten shared principles, including a clear context of use, a risk-based approach, a risk-based performance assessment, and life cycle management. The two regulators are saying the same thing in the same words.</div>
+  <div class="notes">[34:30] Two minutes. The FDA draft guidance of January 2025 proposes one idea: a risk-based credibility assessment framework. Two words carry it. Context of use: the role and the scope of the model for a specific question, for example "extract adverse events from call notes to prepare a case". Credibility: trust in the model's performance for that context, built from evidence. The more the output influences a decision about safety or efficacy, the more evidence the sponsor needs. The guidance names the phases of the lifecycle, and postmarketing, which is where pharmacovigilance lives, is in scope. Status today: still a draft. The FDA page says "Draft Level 1 Guidance, not for implementation", and the comment period closed in April 2025. Our old summary said the guidance makes human oversight mandatory in ICSR processing. It says no such thing. In January 2026 the FDA and EMA published ten shared principles, including a clear context of use, a risk-based approach, a risk-based performance assessment, and life cycle management. The two regulators are saying the same thing in the same words.</div>
 </section>
 
-<!-- 28 -->
-<section class="slide" id="s28" data-section="Part 4 · Regulation, bias and privacy">
+<!-- 27 -->
+<section class="slide" id="s27" data-section="Part 4 · Regulation, bias and privacy">
   <div class="kicker">Part 4 · International</div>
   <h2>CIOMS Working Group XIV published seven principles for AI in pharmacovigilance in December 2025.</h2>
   <div class="chips" style="margin-top:20px">
@@ -582,11 +566,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </div>
   <p class="abbr"><b>CIOMS WG XIV</b>, Working Group XIV of the Council for International Organizations of Medical Sciences. <b>AI</b>, artificial intelligence. <b>ICH</b>, International Council for Harmonisation of Technical Requirements for Pharmaceuticals for Human Use. <b>M15</b>, the ICH guideline on model-informed drug development.</p>
   <p class="src">Source: <a href="https://cioms.ch/artificial-intelligence-inpv/" target="_blank" rel="noopener">CIOMS, "Artificial intelligence in pharmacovigilance", WG XIV report</a>, Geneva 2025, <a href="https://doi.org/10.56759/cdob6397" target="_blank" rel="noopener">doi:10.56759/cdob6397</a>, published 4 Dec 2025; <a href="https://ich.org/harmonised-ich-m15-guideline-general-principles-model-informed-drug-development-adopted/" target="_blank" rel="noopener">ICH M15</a>, Step 4, 29 Jan 2026.</p>
-  <div class="notes">[38:30] Eighty seconds. CIOMS is the Council for International Organizations of Medical Sciences, the body whose working groups wrote the rules of case reporting that we still use. Its working group XIV on AI in pharmacovigilance began in early 2022, before generative AI was public, and published its report on 4 December 2025. Seven principles, each with points to consider: a risk-based approach, human oversight, validity and robustness, transparency, data privacy, fairness and equity, and governance and accountability. The risk test is simple and useful: is this a high-stakes decision, and does the AI run unchecked? The report is a framework, because the group judged that a technical standard would be out of date before it was printed. On ICH: our old summary cited an "ICH reflection paper on artificial intelligence in pharmacovigilance". There is no such document. ICH treats AI inside its guideline M15 on model-informed drug development, adopted in January 2026, which asks for a question of interest, a context of use, and a model risk. The vocabulary is the same as the FDA's.</div>
+  <div class="notes">[36:30] Eighty seconds. CIOMS is the Council for International Organizations of Medical Sciences, the body whose working groups wrote the rules of case reporting that we still use. Its working group XIV on AI in pharmacovigilance began in early 2022, before generative AI was public, and published its report on 4 December 2025. Seven principles, each with points to consider: a risk-based approach, human oversight, validity and robustness, transparency, data privacy, fairness and equity, and governance and accountability. The risk test is simple and useful: is this a high-stakes decision, and does the AI run unchecked? The report is a framework, because the group judged that a technical standard would be out of date before it was printed. On ICH: our old summary cited an "ICH reflection paper on artificial intelligence in pharmacovigilance". There is no such document. ICH treats AI inside its guideline M15 on model-informed drug development, adopted in January 2026, which asks for a question of interest, a context of use, and a model risk. The vocabulary is the same as the FDA's.</div>
 </section>
 
-<!-- 29 -->
-<section class="slide" id="s29" data-section="Part 4 · Regulation, bias and privacy">
+<!-- 28 -->
+<section class="slide" id="s28" data-section="Part 4 · Regulation, bias and privacy">
   <div class="kicker">Part 4 · European Union</div>
   <h2>The EU AI Act is in force and phased. Pharmacovigilance is not on its high-risk list.</h2>
   <div class="tl tight" style="margin-top:2px">
@@ -600,11 +584,11 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </div>
   <p class="abbr"><b>EU</b>, European Union. <b>AI</b>, artificial intelligence. <b>Annex III</b>, the list of high-risk areas in the AI Act. <b>Annex I</b>, the list of regulated products with AI inside, such as medical devices.</p>
   <p class="src">Source: European Commission, <a href="https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai" target="_blank" rel="noopener">"AI Act"</a> and <a href="https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force" target="_blank" rel="noopener">"AI Omnibus enters into force"</a>, digital-strategy.ec.europa.eu, checked 3 Dec 2026.</p>
-  <div class="notes">[40:00] Ninety seconds. The AI Act entered into force on 1 August 2024 and became applicable on 2 August 2026, in stages. Prohibited practices and the AI literacy duty came first, in February 2025. The rules for general-purpose models came in August 2025. The transparency rules apply since August 2026: a chatbot must say that it is a chatbot, and AI-generated content must be identifiable. Then the change of 2025: the Commission proposed the AI Omnibus in November 2025, the Council agreed in June 2026, and it entered into force on 27 July 2026. It moves the high-risk rules for the listed areas to 2 December 2027 and for AI embedded in regulated products to 2 August 2028. Now the line for this lecture. The high-risk list names biometrics, critical infrastructure, education, employment, access to essential services, law enforcement, migration and justice. Pharmacovigilance is not on it. A case-processing tool for a company is not a high-risk system under the Act. An AI system that is a medical device is high-risk through Annex I, because it sits under the medical device regulation. Our old summary called this "the high-risk classification of pharmacovigilance AI tools under the EU AI Act". That is false. One duty does reach every reader of this deck: AI literacy. Since February 2025, providers and deployers must ensure that their staff can use AI competently. That is a legal reason for this lecture.</div>
+  <div class="notes">[38:00] Ninety seconds. The AI Act entered into force on 1 August 2024 and became applicable on 2 August 2026, in stages. Prohibited practices and the AI literacy duty came first, in February 2025. The rules for general-purpose models came in August 2025. The transparency rules apply since August 2026: a chatbot must say that it is a chatbot, and AI-generated content must be identifiable. Then the change of 2025: the Commission proposed the AI Omnibus in November 2025, the Council agreed in June 2026, and it entered into force on 27 July 2026. It moves the high-risk rules for the listed areas to 2 December 2027 and for AI embedded in regulated products to 2 August 2028. Now the line for this lecture. The high-risk list names biometrics, critical infrastructure, education, employment, access to essential services, law enforcement, migration and justice. Pharmacovigilance is not on it. A case-processing tool for a company is not a high-risk system under the Act. An AI system that is a medical device is high-risk through Annex I, because it sits under the medical device regulation. Our old summary called this "the high-risk classification of pharmacovigilance AI tools under the EU AI Act". That is false. One duty does reach every reader of this deck: AI literacy. Since February 2025, providers and deployers must ensure that their staff can use AI competently. That is a legal reason for this lecture.</div>
 </section>
 
-<!-- 30 -->
-<section class="slide" id="s30" data-section="Part 4 · Regulation, bias and privacy">
+<!-- 29 -->
+<section class="slide" id="s29" data-section="Part 4 · Regulation, bias and privacy">
   <div class="kicker">Part 4 · Limits</div>
   <h2>Bias enters through the data, and privacy leaves through the prompt.</h2>
   <div class="grid2" style="margin-top:12px">
@@ -614,23 +598,23 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   <p style="font-size:24px;color:#334155;margin-top:22px">In pharmacovigilance the quiet bias is who reports. A patient who never posts, or who has no clinician to report, is a patient the system never sees. AI trained on forum text learns the forum population.</p>
   <p class="abbr"><b>US</b>, United States. <b>AI</b>, artificial intelligence. <b>EMA</b>, European Medicines Agency. <b>HMA</b>, Heads of Medicines Agencies, the network of the national regulators in Europe. <b>CIOMS WG XIV</b>, Working Group XIV of the Council for International Organizations of Medical Sciences. <b>USENIX Security</b>, a computer security conference.</p>
   <p class="src">Source: Obermeyer et al., Science 366(6464), 2019, <a href="https://doi.org/10.1126/science.aax2342" target="_blank" rel="noopener">doi:10.1126/science.aax2342</a>; <a href="https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting" target="_blank" rel="noopener">Carlini et al., USENIX Security 2021</a>; <a href="https://www.ema.europa.eu/en/documents/other/guiding-principles-use-large-language-models-regulatory-science-medicines-regulatory-activities_en.pdf" target="_blank" rel="noopener">EMA and HMA guiding principles on language models</a>, Sep 2024; <a href="https://cioms.ch/artificial-intelligence-inpv/" target="_blank" rel="noopener">CIOMS WG XIV, 2025</a>.</p>
-  <div class="notes">[41:30] Eighty seconds. Bias first. The 2019 Science study is the clearest case in medicine: a commercial algorithm guided care for millions of patients, it used health costs as a stand-in for health needs, and because less is spent on Black patients at the same level of need, it cut the number of Black patients flagged for extra care by more than half. The fix was simple: predict needs, not costs. The lesson: the bias was in the proxy, not in the model. In pharmacovigilance the equivalent proxy is the report. Spontaneous reports over-represent some patients and under-report others, and the same holds for forum posts. A tool trained on what people post learns who posts. Privacy second. This thread is public, and it still holds first names, a profession, a brand name sold in a few countries, and dates. The rule for a lecture, and for a case report, is the same: Poster 1 to Poster 18. Also the rule for the tool: do not paste patient text into a public model. Carlini and colleagues showed in 2021 that a language model can return its training text verbatim, and EMA's guiding principles put "ensuring safe input of data" first.</div>
+  <div class="notes">[39:30] Eighty seconds. Bias first. The 2019 Science study is the clearest case in medicine: a commercial algorithm guided care for millions of patients, it used health costs as a stand-in for health needs, and because less is spent on Black patients at the same level of need, it cut the number of Black patients flagged for extra care by more than half. The fix was simple: predict needs, not costs. The lesson: the bias was in the proxy, not in the model. In pharmacovigilance the equivalent proxy is the report. Spontaneous reports over-represent some patients and under-report others, and the same holds for forum posts. A tool trained on what people post learns who posts. Privacy second. This thread is public, and it still holds first names, a profession, a brand name sold in a few countries, and dates. The rule for a lecture, and for a case report, is the same: Poster 1 to Poster 18. Also the rule for the tool: do not paste patient text into a public model. Carlini and colleagues showed in 2021 that a language model can return its training text verbatim, and EMA's guiding principles put "ensuring safe input of data" first.</div>
 </section>
 
-<!-- 31 -->
-<section class="slide dark" id="s31" data-section="Questions">
+<!-- 30 -->
+<section class="slide dark" id="s30" data-section="Questions">
   <div style="margin-top:60px"><div class="kicker">Part 4 · Close</div><h1 style="color:#fff;font-size:72px">Three things to take home.</h1>
   <p class="lead" style="max-width:1250px;font-size:30px;margin-top:8px">1. A language model predicts words. A wrong reference looks exactly like a right one, so check the identifier.</p>
   <p class="lead" style="max-width:1250px;font-size:30px">2. The prototype drafts well. Timing, interactions, demographics and coding are the next steps, and a reviewer checks every draft.</p>
   <p class="lead" style="max-width:1250px;font-size:30px">3. The regulators agree: state the context of use, show the evidence, keep a human in the loop, and learn to use AI.</p></div>
-  <div style="position:absolute;left:96px;bottom:110px"><h2 style="color:#fff;margin:0">Questions.</h2><div style="color:#94a3b8;font-size:20px">45 to 57 minutes · Sources: <a href="https://dspachos.github.io/ai-in-pharmacovigilance/lecture/" target="_blank" rel="noopener" class="quiet">dspachos.github.io/ai-in-pharmacovigilance/lecture/</a></div></div>
+  <div style="position:absolute;left:96px;bottom:110px"><h2 style="color:#fff;margin:0">Questions.</h2><div style="color:#94a3b8;font-size:20px">43 to 57 minutes · Sources: <a href="https://dspachos.github.io/ai-in-pharmacovigilance/lecture/" target="_blank" rel="noopener" class="quiet">dspachos.github.io/ai-in-pharmacovigilance/lecture/</a></div></div>
   <p class="abbr"><b>AI</b>, artificial intelligence.</p>
-  <p class="src" style="color:#64748b">Source: slides 4 to 30; <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/lecture/SOURCES.md" target="_blank" rel="noopener">lecture/SOURCES.md in the repository</a>.</p>
-  <div class="notes">[44:30] Thirty seconds for the three lines, then questions from 45:00 to 57:00. Three minutes are spare. If the talk runs late, skip slide 11 and slide 28, and keep slide 19 to 24. Questions to expect: "Which model did you use?" The run used a model behind a LiteLLM endpoint, set by environment variables; the output file does not name it, and the point of the lecture is the schema, not the model. "Would a better model fix this?" It would lower the rate of slips and not add the missing fields: time, interactions and MedDRA are schema changes, not model changes. Say again that the agent is a demonstration prototype from this repository, and that the five improvements are each a small change. "Is patient forum data usable in pharmacovigilance?" As a signal source, with a reviewer, and with the privacy limits on slide 30. "Is my hospital's AI tool high-risk under the AI Act?" Only if it is a medical device, or if it is in a listed area; otherwise the general rules apply. The deck is online; the ledger of every number is lecture/SOURCES.md in the repository. After the three lines, press once more: the last slide stays up during the questions.</div>
+  <p class="src" style="color:#64748b">Source: slides 4 to 29; <a href="https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/lecture/SOURCES.md" target="_blank" rel="noopener">lecture/SOURCES.md in the repository</a>.</p>
+  <div class="notes">[42:30] Thirty seconds for the three lines, then questions from 43:00 to 57:00. Three minutes are spare. If the talk runs late, skip slide 10 and slide 27, and keep slide 18 to 23. Questions to expect: "Which model did you use?" The run used a model behind a LiteLLM endpoint, set by environment variables; the output file does not name it, and the point of the lecture is the schema, not the model. "Would a better model fix this?" It would lower the rate of slips and not add the missing fields: time, interactions and MedDRA are schema changes, not model changes. Say again that the agent is a demonstration prototype from this repository, and that the five improvements are each a small change. "Is patient forum data usable in pharmacovigilance?" As a signal source, with a reviewer, and with the privacy limits on slide 29. "Is my hospital's AI tool high-risk under the AI Act?" Only if it is a medical device, or if it is in a listed area; otherwise the general rules apply. The deck is online; the ledger of every number is lecture/SOURCES.md in the repository. After the three lines, press once more: the last slide stays up during the questions.</div>
 </section>
 
-<!-- 32 -->
-<section class="slide dark" id="s32" data-section="Questions">
+<!-- 31 -->
+<section class="slide dark" id="s31" data-section="Questions">
   <div class="kicker">Questions</div>
   <h1 style="font-size:68px;color:#fff;max-width:1000px">The deck, the code and the sources are public.</h1>
   <div style="display:grid;grid-template-columns:1fr 460px;gap:70px;align-items:center;margin-top:6px">
@@ -646,7 +630,7 @@ svg .pt{opacity:0;transform:scale(0);transform-box:fill-box;transform-origin:cen
   </div>
   <p class="abbr"><b>HTTP 200</b>, the status code of a successful request. <b>QR</b>, quick response, the two-dimensional code on the right. <b>URL</b>, uniform resource locator, a web address.</p>
   <p class="src" style="color:#64748b">Source: <a href="https://github.com/dspachos/ai-in-pharmacovigilance" target="_blank" rel="noopener">https://github.com/dspachos/ai-in-pharmacovigilance</a>, HTTP 200 on 2026-12-04. The QR code encodes the same URL.</p>
-  <div class="notes">[45:00] Leave this slide up during the questions, from 45:00 to 57:00. The QR code is the repository URL. The deck, the ledger and the agent code are in the repository under the MIT licence. If someone asks for the slides, point at the live deck line: the deck is one HTML file that opens in any browser and needs no internet. The ledger has the DOI or URL behind every number on the slides.</div>
+  <div class="notes">[43:00] Leave this slide up during the questions, from 43:00 to 57:00. The QR code is the repository URL. The deck, the ledger and the agent code are in the repository under the MIT licence. If someone asks for the slides, point at the live deck line: the deck is one HTML file that opens in any browser and needs no internet. The ledger has the DOI or URL behind every number on the slides.</div>
 </section>
 
 </div>
@@ -689,22 +673,6 @@ function box(s,x,y,w,h,st,stroke,fill,d){el('rect',{x:x,y:y,width:w,height:h,rx:
 function arrow(s,x1,y,x2,d){el('path',{d:'M '+x1+' '+y+' L '+(x2-10)+' '+y+' M '+(x2-18)+' '+(y-7)+' L '+(x2-10)+' '+y+' L '+(x2-18)+' '+(y+7),stroke:C.teal,'stroke-width':2.5,fill:'none','class':'step',style:'--d:'+d+'s'},s);}
 
 /* ---------- chart functions ---------- */
-function hbar(host,cfg){
-  const W=cfg.W||760,H=cfg.H||420,L=cfg.L||250,R=cfg.R||130,T=cfg.T||30;
-  const s=svgIn(host,W,H);const n=cfg.items.length,rh=Math.min(96,(H-T-40)/n);
-  const pw=W-L-R;
-  cfg.items.forEach(function(it,i){
-    const y=T+i*rh,bh=Math.min(48,rh*0.56);
-    const g=el('g',{},s);
-    txt(s,L-16,y+bh/2-4,it.label,'lbl',{'text-anchor':'end'});
-    if(it.sub)txt(s,L-16,y+bh/2+18,it.sub,'cap',{'text-anchor':'end'});
-    el('rect',{x:L,y:y+bh/2-bh/2,width:pw,height:bh,rx:6,fill:'#f1f5f9'},g);
-    el('rect',{x:L,y:y+bh/2-bh/2,width:Math.max(2,pw*it.value/cfg.max),height:bh,rx:6,fill:it.color,'class':'hbar',style:'transition-delay:'+(i*120)+'ms'},g);
-    txt(s,L+pw*it.value/cfg.max+14,y+bh/2+8,it.display,'val',{'class':'val vlabel',style:'transition-delay:'+(500+i*120)+'ms'});
-  });
-  if(cfg.axis){const ay=T+n*rh+8;cfg.axis.forEach(function(t){const x=L+pw*t/cfg.max;el('line',{x1:x,x2:x,y1:ay,y2:ay+6,stroke:'#94a3b8'},s);txt(s,x,ay+24,String(t),'ax',{'text-anchor':'middle'});});}
-}
-
 /* A row of tokens, then the probabilities for the next one. The numbers are illustrative. */
 function nextToken(host){
   const W=1400,H=360,s=svgIn(host,W,H);
@@ -777,12 +745,6 @@ function cutBar(host,posts,totalChars,cutChar){
 }
 
 /* ---------- build charts: one call per chart container ---------- */
-hbar(document.getElementById('c-doi'),{W:900,H:380,L:330,R:110,T:40,max:6,items:[
-  {label:'DOIs not registered',sub:'Crossref returns 404',value:6,display:'6',color:C.red},
-  {label:'DOIs for another paper',sub:'Crossref returns a different title',value:2,display:'2',color:C.amber},
-  {label:'DOIs for the cited paper',sub:'Crossref returns the cited title',value:0,display:'0',color:C.teal},
-  {label:'URLs that fail',sub:'404 or no answer',value:4,display:'4',color:C.red},
-  {label:'URLs that work',sub:'HTTP 200',value:1,display:'1',color:C.teal}],axis:[0,1,2,3,4,5,6]});
 nextToken(document.getElementById('c-next'));
 pipeline(document.getElementById('c-icsr'),[
   {t:'Narrative',sub:['"After the new tablet','I got a rash"']},
