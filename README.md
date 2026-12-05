@@ -73,13 +73,13 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 1. Start with **[What is an LLM?](./what-is-an-llm/)** - Understand the fundamentals of Large Language Models
 2. Review **[What is an AI Agent?](./what-is-an-agent/)** - Learn about autonomous AI systems
 3. Review **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
-4. Read **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Main content
+4. Read **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - An overview of the field. Read the notice at the top of the file first
 
 ### For Healthcare Professionals
 1. **[AI Agents in Medicine](./ai-agents-in-medicine/)** - Broader healthcare context
 2. **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
 3. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Specific applications to drug safety
-4. **[Detailed Research Findings](./ai-in-pharmacovigilance/)** - Comprehensive overview of AI in PV
+4. **[The numbers in that overview](./ai-in-pharmacovigilance/)** - Not verified. See the notice at the top of the file
 
 ### For Technical Implementers
 1. **[What is an LLM?](./what-is-an-llm/)** - Technical foundations
@@ -87,7 +87,7 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 3. **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
 4. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Implementation considerations
 5. **[AI Agent for Healthcare Content Analysis](./agent/)** - Practical implementation
-6. **[Performance Metrics and Case Studies](./ai-in-pharmacovigilance/)** - Detailed research findings with performance metrics
+6. **[Performance numbers and case studies](./ai-in-pharmacovigilance/)** - Not verified. See the notice at the top of the file
 
 ---
 
