@@ -8,13 +8,13 @@ Pharmacovigilance (PV) is the science and activities related to detecting, asses
 
 ### [Artificial Intelligence in Pharmacovigilance](./ai-in-pharmacovigilance/)
 
-A comprehensive overview of AI applications in drug safety monitoring, covering:
+A comprehensive overview of AI applications in drug safety monitoring, with a checked source for every number. It covers:
 
-- **Automated Case Processing**: NLP extracts adverse events from unstructured sources, reducing processing time by 39%
-- **Signal Detection**: Machine learning identifies safety signals 7-22 months earlier than traditional methods
-- **Regulatory Framework**: EMA, FDA, ICH, and CIOMS guidelines for AI in pharmacovigilance
-- **Real-world Applications**: COVID-19 vaccine surveillance, duplicate detection systems
-- **Future Trends**: From reactive to proactive pharmacovigilance with predictive analytics
+- **Automated Case Processing**: NLP extracts adverse events from unstructured sources; a pilot with three vendors confirmed the feasibility (Schmider et al., 2019)
+- **Signal Detection**: Quantitative methods find disproportionate reporting, and vigiRank ranked signals better than disproportionality alone (Caster et al., 2014, 2017)
+- **Regulatory Framework**: The EMA reflection paper (2024), the FDA draft guidance (2025) and the CIOMS Working Group XIV report (2025)
+- **Real-world Applications**: Duplicate detection in VigiBase with vigiMatch (Tregunno et al., 2014; Barrett et al., 2026)
+- **Future Trends**: Large language models for extraction and database queries, under human oversight
 
 ---
 
@@ -73,13 +73,13 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 1. Start with **[What is an LLM?](./what-is-an-llm/)** - Understand the fundamentals of Large Language Models
 2. Review **[What is an AI Agent?](./what-is-an-agent/)** - Learn about autonomous AI systems
 3. Review **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
-4. Read **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - An overview of the field. Read the notice at the top of the file first
+4. Read **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - An overview of the field with checked references
 
 ### For Healthcare Professionals
 1. **[AI Agents in Medicine](./ai-agents-in-medicine/)** - Broader healthcare context
 2. **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
 3. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Specific applications to drug safety
-4. **[The numbers in that overview](./ai-in-pharmacovigilance/)** - Not verified. See the notice at the top of the file
+4. **[Methods and evidence](./ai-in-pharmacovigilance/)** - A source for each performance number
 
 ### For Technical Implementers
 1. **[What is an LLM?](./what-is-an-llm/)** - Technical foundations
@@ -87,17 +87,20 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 3. **[How LLMs Work](./how-llms-work/)** - Learn the core mechanics of LLMs
 4. **[AI in Pharmacovigilance](./ai-in-pharmacovigilance/)** - Implementation considerations
 5. **[AI Agent for Healthcare Content Analysis](./agent/)** - Practical implementation
-6. **[Performance numbers and case studies](./ai-in-pharmacovigilance/)** - Not verified. See the notice at the top of the file
+6. **[Case studies and regulations](./ai-in-pharmacovigilance/)** - Duplicate detection, signal ranking, and the EMA and FDA texts
 
 ---
 
-## 🔑 Key Impacts
+## 🔑 Key evidence
 
-- **$30.1 billion** global burden of ADR management can be reduced
-- **7-22 months** earlier safety signal detection
-- **39%** reduction in case processing time
-- **Near-perfect** duplicate detection accuracy across 30+ million reports
-- **60-100%** accuracy in automated report structuring with human oversight
+Each fact has its full reference in [the summary](./ai-in-pharmacovigilance/#references).
+
+- **44.3 million** reports in VigiBase at the end of 2025 (UMC Annual Report 2025)
+- **21.1 million** reports in FAERS (openFDA, release of October 2026)
+- **94%** median under-reporting of adverse drug reactions, across 37 studies (Hazell and Shakir, 2006)
+- **6.5%** of 18,820 hospital admissions were related to an adverse drug reaction (Pirmohamed et al., 2004)
+- **3.1% versus 1.2%** of initial assessments became signals with vigiRank and with disproportionality alone (Caster et al., 2017)
+- **55% and 18%** of the ChatGPT-3.5 and GPT-4 references were fabricated in one study (Walters and Wilder, 2023)
 
 ---
 
@@ -107,8 +110,8 @@ A practical implementation demonstrating AI applications in pharmacovigilance. T
 |-----------|---------|--------------|
 | **LLMs** | Process and extract information from unstructured text | Enable automated adverse event detection |
 | **AI Agents** | Autonomous decision-making and action | Create proactive safety monitoring systems |
-| **NLP** | Extract entities from medical text | Reduce manual processing by 39% |
-| **Machine Learning** | Pattern recognition in large datasets | Detect safety signals months earlier |
+| **NLP** | Extract entities from medical text | Find adverse events in notes and posts, with F-scores around 0.8 |
+| **Machine Learning** | Pattern recognition in large datasets | Rank drug-event pairs for review (vigiRank) |
 | **Predictive Analytics** | Forecast emerging risks | Shift from reactive to preventive PV |
 
 ---
