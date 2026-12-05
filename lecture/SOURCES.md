@@ -9,6 +9,12 @@ date, from the data release of 2026-10-28.
 The deck: `lecture/index.html`. Live:
 https://dspachos.github.io/ai-in-pharmacovigilance/lecture/
 
+Since 2026-12-05 the slides are short, and a row can hold more detail than its
+slide shows. The detail is in the talk track of `lecture/SCRIPT.md` and on the
+backup slides 33 to 36: the output table, the table of age and gender, all the
+dates of the AI Act, and the definitions with the computation of the reporting
+odds ratio.
+
 ## Part 1. What a language model is
 
 | Slide | Claim or number | Source | Result |
@@ -114,9 +120,9 @@ https://dspachos.github.io/ai-in-pharmacovigilance/lecture/
 | 28 | AI Omnibus entered into force on 27 July 2026; Annex III high-risk rules from 2 December 2027; Annex I from 2 August 2028 | https://digital-strategy.ec.europa.eu/en/news/ai-omnibus-enters-force and the page above | 200 and 200 |
 | 28 | High-risk areas: biometrics, critical infrastructure, education, employment, essential services, law enforcement, migration, justice; AI safety components of products; pharmacovigilance is not listed | https://digital-strategy.ec.europa.eu/en/policies/regulatory-framework-ai | 200. Annex III page https://ai-act-service-desk.ec.europa.eu/en/ai-act/annex-3 returns 200; Annex I page returns 200 |
 | 29 | A US health algorithm used health cost as a proxy for need; the bias "reduces the number of Black patients identified for extra care by more than half" | doi:10.1126/science.aax2342 | Crossref 200. Obermeyer et al., Science 366(6464):447-453, 2019. Quote from the abstract |
-| 29 | A language model can return its training text verbatim | https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting | 200. Carlini et al., USENIX Security 2021 |
-| 29 | EMA: safe input of data and cross-checking of outputs; CIOMS: data privacy principle | See slide 23 and slide 27 rows | 200 |
-| 31 | Repository URL https://github.com/dspachos/ai-in-pharmacovigilance; the QR code encodes the same URL | Same URL | 200 on 2026-12-04. The QR code on the printed page decodes to the URL (checked with zxing-cpp) |
+| 30 | A language model can return its training text verbatim | https://www.usenix.org/conference/usenixsecurity21/presentation/carlini-extracting | 200. Carlini et al., USENIX Security 2021 |
+| 30 | EMA: safe input of data and cross-checking of outputs; CIOMS: data privacy principle | See slide 23 and slide 27 rows | 200 |
+| 32 | Repository URL https://github.com/dspachos/ai-in-pharmacovigilance; the QR code encodes the same URL | Same URL | 200 on 2026-12-04. The QR code on the printed page decodes to the URL (checked with zxing-cpp) |
 
 ## Claims I dropped because I could not source them
 
