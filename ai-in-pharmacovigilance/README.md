@@ -1,5 +1,7 @@
 # Artificial Intelligence in Pharmacovigilance: Advances in Adverse Event Detection, Signal Management, and Regulatory Reporting
 
+> Notice, 5 December 2026. Twelve of the 13 references in this file do not lead to the source that they name. On 3 December 2026 I checked the 8 DOIs with Crossref and the 5 URLs with a request. Six DOIs are not registered. Two DOIs belong to other papers. Four URLs return an error or no answer. Only the FDA URL works. The performance numbers in the text cite these references, so no source supports them. I keep the file as it is, because slide 7 of the [lecture](https://dspachos.github.io/ai-in-pharmacovigilance/lecture/#/7) uses it as a live example of this problem. The check of each identifier is in [lecture/SOURCES.md](https://github.com/dspachos/ai-in-pharmacovigilance/blob/main/lecture/SOURCES.md).
+
 ![AI in Pharmacovigilance Infographic](./infographic.png)
 
 ## Abstract 

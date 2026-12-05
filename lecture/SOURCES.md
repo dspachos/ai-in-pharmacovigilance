@@ -169,6 +169,11 @@ document name and returns 404; the workplan lives behind the EMA news page of
 18 December 2023. The CIOMS report exists, with another URL, another title
 format and a publication date of 4 December 2025.
 
+Re-checked on 2026-12-05 with Crossref and one request per identifier: same
+result for all 13. The summary carries a notice at its top since that date,
+with the counts of slide 7. A Word export of the same text is in `paper/`,
+with the same 13 references and no notice.
+
 ## How to re-check
 
 ```sh
