@@ -50,7 +50,7 @@ https://dspachos.github.io/ai-in-pharmacovigilance/lecture/
 | 10 | Application areas include signal management and all aspects of ICSR processing | doi:10.56759/cdob6397 | Crossref 200. CIOMS Working Group XIV report, Geneva 2025, published 4 Dec 2025 |
 | 10 | The usefulness of AI in PV requires human decision making | doi:10.56759/cdob6397 | Report preface |
 | 10 | The licence holder is responsible for every algorithm, model and data pipeline in its processes | https://www.ema.europa.eu/en/documents/scientific-guideline/reflection-paper-use-artificial-intelligence-ai-medicinal-product-lifecycle_en.pdf | 200. EMA/CHMP/CVMP/83833/2023, adopted September 2024 |
-| 11 | Signal: information from one or more sources that suggests a new potentially causal association, or a new aspect of a known one, judged of sufficient likelihood to justify verificatory action | https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-gvp-module-ix-signal-management-rev-1_en.pdf | 200. GVP Module IX, Rev 1, definitions |
+| 11 | Signal: information from one or more sources that suggests a new potentially causal association, or a new aspect of a known one, judged of sufficient likelihood to justify verificatory action | https://www.ema.europa.eu/en/documents/scientific-guideline/guideline-good-pharmacovigilance-practices-gvp-module-ix-signal-management-rev-2_en.pdf | 200 on 2026-12-05. GVP Module IX, Rev 2, 23 Nov 2026, section IX.A.1.1, same definition. The Rev 1 file that the deck used before 2026-12-05 is marked "not valid anymore" since 25 Nov 2026 |
 | 11 | The reporting odds ratio is a measure of disproportionality in a spontaneous reporting database | doi:10.1002/pds.668 | Crossref 200. van Puijenbroek et al., Pharmacoepidemiology and Drug Safety 11(1):3-10, 2002 |
 | 11 | Reports with amitriptyline and "Drug withdrawal syndrome": 77 | https://api.fda.gov/drug/event.json?search=patient.drug.openfda.substance_name:%22AMITRIPTYLINE%22%20AND%20patient.reaction.reactionmeddrapt:%22DRUG%20WITHDRAWAL%20SYNDROME%22&limit=1 | `meta.results.total` = 77 |
 | 11 | Reports with amitriptyline: 18,085 | Same API, `substance_name:"AMITRIPTYLINE"` only | 18085 |
@@ -105,7 +105,7 @@ https://dspachos.github.io/ai-in-pharmacovigilance/lecture/
 | 25 | Pharmacovigilance guidance will be a Q&A; stakeholder survey May 2026; public consultation on the draft planned for spring 2027 | https://www.ema.europa.eu/en/documents/other/summary-notes-hma-ema-group-focused-ai-industry-stakeholders_en.pdf | 200. HMA-EMA AI group with industry, 2 June 2026 |
 | 25 | Network Data Steering Group workplan 2026 to 2028 (first published May 2025, updated February 2026) | https://www.ema.europa.eu/en/documents/other/network-data-steering-group-workplan-2026-2028-data-artificial-intelligence-medicines-regulation_en.pdf | 200 |
 | 26 | FDA draft guidance, January 2025, docket FDA-2024-D-4689, "Draft Level 1 Guidance", "Not for implementation", comments due 7 April 2025; scope: nonclinical, clinical, postmarketing, manufacturing | https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological | 200. Page still shows "Draft Guidance ... January 2025" on 2026-12-03 |
-| 26 | Same guidance as PDF | https://www.fda.gov/media/184512/download | 200 |
+| 26 | Same guidance as PDF | https://www.fda.gov/media/184830/download | 200 on 2026-12-05. 23 pages, "DRAFT GUIDANCE", January 2025, the file that the FDA guidance page links. The address fda.gov/media/184512/download, which the deck used before 2026-12-05, returns 200 with another document: a scientific memorandum on Amanita muscaria |
 | 26 | Context of use and credibility as defined in the guidance | Same page | The page text |
 | 27 | CIOMS Working Group XIV: seven principles; report published 4 December 2025; 204 pages; ISBN 978-929036110-7; doi:10.56759/cdob6397; group established in early 2022 | https://cioms.ch/artificial-intelligence-inpv/ and https://cioms.ch/working_groups/working-group-xiv-artificial-intelligence-in-pharmacovigilance/ | 200 and 200. Crossref 200 for the DOI |
 | 27 | ICH M15, Step 4 on 29 January 2026; AI and machine learning listed among model-informed methods | https://ich.org/harmonised-ich-m15-guideline-general-principles-model-informed-drug-development-adopted/ | 200. News of 9 Feb 2026 |
@@ -154,7 +154,8 @@ claims.
 
 The first version of `ai-in-pharmacovigilance/README.md` (December 2025) had 13
 references. Its FDA address returns 200, but the file is a scientific memorandum
-on Amanita muscaria. Its EMA workplan address has the right
+on Amanita muscaria; the draft guidance is at the address
+https://www.fda.gov/media/184830/download (23 pages). Its EMA workplan address has the right
 document name and returns 404; the workplan lives behind the EMA news page of
 18 December 2023. The CIOMS report exists, with another address, another title
 format and a publication date of 4 December 2025.
@@ -179,4 +180,7 @@ grep -o 'https://[^ )]*' lecture/SOURCES.md | sort -u | while read u; do
 ```
 
 A DOI row passes when the Crossref title is the cited title. A URL row passes
-with 200.
+with 200 and with the title of the cited document. A status code alone is not a
+proof: fda.gov/media/184512/download returns 200 with a memorandum on Amanita
+muscaria, and the Rev 1 of GVP Module IX returns 200 with the note that the
+version is not valid anymore. Open each PDF and read its first page.
